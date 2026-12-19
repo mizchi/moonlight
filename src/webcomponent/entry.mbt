@@ -21,6 +21,9 @@ extern "js" fn get_editor_module_url() -> String =
 extern "js" fn define_custom_element(editor_url : String) =
   #| (editorUrl) => {
   #|   class MoonlightEditorElement extends HTMLElement {
+  #|     // 配布用スクリプトは隣のチャンクを読み込む。Vite ではエントリ側で差し替える。
+  #|     static loadEditor = () => import(/* @vite-ignore */ editorUrl);
+  #|
   #|     static get observedAttributes() {
   #|       return ['width', 'height', 'theme', 'readonly', 'trigger'];
   #|     }
@@ -28,9 +31,7 @@ extern "js" fn define_custom_element(editor_url : String) =
   #|     constructor() {
   #|       super();
   #|       this._handle = null;
-  #|       this._hydrated = false;
-  #|       this._editorUrl = editorUrl;
-  #|       this._preloadPromise = null;  // プリロード用 Promise
+  #|       this._loading = null;
   #|     }
   #|
   #|     connectedCallback() {
@@ -45,17 +46,19 @@ extern "js" fn define_custom_element(editor_url : String) =
   #|       });
   #|     }
   #|
+  #|     _sourceSvg() {
+  #|       return this.querySelector(':scope > template')?.content.querySelector('svg')
+  #|         ?? this.querySelector(':scope > svg')
+  #|         ?? this.shadowRoot?.querySelector('.preview-container svg');
+  #|     }
+  #|
   #|     _createPreviewShadow() {
   #|       const shadow = this.attachShadow({ mode: 'open' });
   #|       const width = this.getAttribute('width') || '400';
   #|       const height = this.getAttribute('height') || '300';
   #|       const theme = this.getAttribute('theme') || 'light';
   #|       const bg = theme === 'dark' ? '#1a1a2e' : '#ffffff';
-  #|       // Light DOM から SVG を取得（template > 直接の SVG 子要素）
-  #|       const template = this.querySelector('template[shadowrootmode]');
-  #|       const svgFromTemplate = template?.content.querySelector('svg');
-  #|       const svgFromLightDom = this.querySelector(':scope > svg');
-  #|       const svg = svgFromTemplate || svgFromLightDom;
+  #|       const svg = this._sourceSvg();
   #|       const svgHtml = svg ? svg.outerHTML : `<svg viewBox="0 0 ${width} ${height}" style="background:${bg}"></svg>`;
   #|
   #|       shadow.innerHTML = `
@@ -86,14 +89,7 @@ extern "js" fn define_custom_element(editor_url : String) =
   #|
   #|     _setupEditButton() {
   #|       const btn = this.shadowRoot?.querySelector('[data-action="edit"]');
-  #|       btn?.addEventListener('click', () => {
-  #|         // プリロード中/完了なら即座に hydrate、そうでなければロード開始
-  #|         if (this._preloadPromise) {
-  #|           this._hydrate();
-  #|         } else {
-  #|           this._startLoading();
-  #|         }
-  #|       });
+  #|       btn?.addEventListener('click', () => this.startEditing());
   #|     }
   #|
   #|     _setupHoverTrigger() {
@@ -103,37 +99,15 @@ extern "js" fn define_custom_element(editor_url : String) =
   #|       const container = this.shadowRoot?.querySelector('.preview-container');
   #|       if (!container) return;
   #|
-  #|       container.addEventListener('pointerenter', () => this._startLoading(), { once: true });
-  #|     }
-  #|
-  #|     // ロード開始（スピナー表示 + プリロード + 完了時に自動 hydrate）
-  #|     _startLoading() {
-  #|       if (this._preloadPromise || this._hydrated) return;
-  #|
-  #|       // スピナー表示
-  #|       const btn = this.shadowRoot?.querySelector('.edit-btn');
-  #|       btn?.classList.add('loading');
-  #|
-  #|       // プリロード開始、完了したら即座に hydrate
-  #|       this._preloadPromise = import(this._editorUrl);
-  #|       this._preloadPromise.then(() => this._hydrate());
+  #|       container.addEventListener('pointerenter', () => this.startEditing(), { once: true });
   #|     }
   #|
   #|     async _hydrate() {
-  #|       if (this._hydrated) return;
-  #|
+  #|       const btn = this.shadowRoot?.querySelector('[data-action="edit"]');
+  #|       btn?.classList.add('loading');
   #|       try {
-  #|         // プリロード済みならそれを使う
-  #|         const module = await (this._preloadPromise || import(this._editorUrl));
-  #|
-  #|         // Light DOM から SVG を取得（直接の SVG 子要素 > template）
-  #|         // NOTE: text要素は text-anchor="middle", dominant-baseline="middle" が必要
-  #|         // このエディタで生成したSVGは既にこの形式で出力される
-  #|         // TODO: 外部SVGの座標変換は将来対応
-  #|         const svgFromLightDom = this.querySelector(':scope > svg');
-  #|         const template = this.querySelector('template[shadowrootmode]');
-  #|         const svgFromTemplate = template?.content.querySelector('svg');
-  #|         const svg = svgFromLightDom || svgFromTemplate;
+  #|         const module = await MoonlightEditorElement.loadEditor();
+  #|         const svg = this._sourceSvg();
   #|         const initialSvg = svg?.outerHTML || '';
   #|
   #|         // viewBox からドキュメントサイズを取得
@@ -159,17 +133,15 @@ extern "js" fn define_custom_element(editor_url : String) =
   #|         const options = {
   #|           width: containerWidth,
   #|           height: containerHeight,
-  #|           docWidth: docWidth,
-  #|           docHeight: docHeight,
+  #|           doc_width: docWidth,
+  #|           doc_height: docHeight,
   #|           zoom: zoom,
   #|           theme: this.getAttribute('theme') || 'light',
-  #|           readonly: this.hasAttribute('readonly'),
-  #|           initialSvg: initialSvg  // 空文字でも渡す（デモ防止）
+  #|           is_readonly: this.hasAttribute('readonly'),
+  #|           initial_svg: initialSvg  // 空文字でも渡す（デモ防止）
   #|         };
-  #|         console.log('[moonlight] options.initialSvg defined:', options.initialSvg !== undefined);
   #|
   #|         this._handle = module.createEditor(container, options);
-  #|         this._hydrated = true;
   #|
   #|         // 保留中の onChange コールバックを登録
   #|         if (this._pendingOnChange) {
@@ -177,6 +149,7 @@ extern "js" fn define_custom_element(editor_url : String) =
   #|           this._pendingOnChange = null;
   #|         }
   #|       } catch (e) {
+  #|         this._loading = null;
   #|         console.error('Failed to load editor:', e);
   #|         if (btn) {
   #|           btn.textContent = 'Error - Retry';
@@ -188,8 +161,7 @@ extern "js" fn define_custom_element(editor_url : String) =
   #|     // Public API
   #|     exportSvg() {
   #|       if (this._handle) return this._handle.exportSvg();
-  #|       const svg = this.querySelector('template[shadowrootmode]')?.content.querySelector('svg');
-  #|       return svg?.outerHTML || '<svg></svg>';
+  #|       return this._sourceSvg()?.outerHTML || '<svg></svg>';
   #|     }
   #|
   #|     importSvg(svg) { this._handle?.importSvg?.(svg); }
@@ -210,7 +182,7 @@ extern "js" fn define_custom_element(editor_url : String) =
   #|     }
   #|
   #|     // 明示的に hydration を開始
-  #|     startEditing() { return this._hydrate(); }
+  #|     startEditing() { return this._loading ??= this._hydrate(); }
   #|   }
   #|
   #|   customElements.define('moonlight-editor', MoonlightEditorElement);

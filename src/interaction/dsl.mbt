@@ -20,19 +20,21 @@
 
 ///|
 /// 解析済みシナリオ
+#derive(Debug, Eq)
 pub(all) struct Scenario {
   /// 入力を流す前のシーン
   scene : Scene
   /// 流す入力
   inputs : Array[Input]
-} derive(Debug, Eq)
+}
 
 ///|
 /// シナリオの解析エラー（行番号付き）
+#derive(Debug, Eq)
 pub(all) struct ScenarioError {
-  line : Int
+  line : Int32
   message : String
-} derive(Debug, Eq)
+}
 
 ///|
 /// エラーを一行で説明する
@@ -70,7 +72,7 @@ pub fn parse_scenario_onto(
     let head = words[0]
     let args = words[1:].to_owned()
     // 位置や大きさとして読む引数の範囲 [from, to)。コマンドごとに決まっている
-    let numeric : (Int, Int) = match head {
+    let numeric : (Int32, Int32) = match head {
       "rect" | "ellipse" | "line" | "arrow" => (1, 5)
       "circle" => (1, 4)
       "text" => (1, 3)

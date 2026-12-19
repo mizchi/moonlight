@@ -22,13 +22,15 @@ pub fn sort_elements_for_render(elements : Array[Element]) -> Array[Element] {
 
 ///|
 /// 2D 座標点
+#derive(Debug, Eq)
 pub(all) struct Point {
   x : Double
   y : Double
-} derive(Debug, Eq)
+}
 
 ///|
 /// アンカー位置（図形上の接続点）
+#derive(Debug, Eq)
 pub(all) enum Anchor {
   Center
   Top
@@ -41,21 +43,23 @@ pub(all) enum Anchor {
   BottomRight
   LineStart // 線の始点
   LineEnd // 線の終点
-} derive(Debug, Eq)
+}
 
 ///|
 /// 接続情報（線の端点が他の要素に接続している場合）
+#derive(Debug, Eq)
 pub(all) struct Connection {
   element_id : String // 接続先の要素 ID
   anchor : Anchor // 接続点の位置
-} derive(Debug, Eq)
+}
 
 ///|
 /// 線の接続情報
+#derive(Debug, Eq)
 pub(all) struct LineConnections {
   start : Connection? // 始点の接続（None = 自由端点）
   end : Connection? // 終点の接続（None = 自由端点）
-} derive(Debug, Eq)
+}
 
 ///|
 /// デフォルトの接続情報（接続なし）
@@ -65,20 +69,23 @@ pub fn LineConnections::none() -> LineConnections {
 
 ///|
 /// 矢印の種類
+#derive(Debug, Eq)
 pub(all) enum ArrowType {
   NoArrow // 矢印なし
   Arrow // 標準の矢印
-} derive(Debug, Eq)
+}
 
 ///|
 /// テーマモード
+#derive(Debug, Eq)
 pub(all) enum ThemeMode {
   Light
   Dark
-} derive(Debug, Eq)
+}
 
 ///|
 /// テーマ設定
+#derive(Debug, Eq)
 pub(all) struct Theme {
   background : String // 背景色
   stroke : String // デフォルト線色（実際の値）
@@ -92,7 +99,7 @@ pub(all) struct Theme {
   ui_text : String // UIテキスト
   ui_text_muted : String // UI補助テキスト
   ui_accent : String // UIアクセント
-} derive(Debug, Eq)
+}
 
 ///|
 /// CSS変数名。
@@ -148,11 +155,12 @@ pub fn Theme::dark() -> Theme {
 
 ///|
 /// プリセットカラー
+#derive(Debug, Eq)
 pub(all) struct PresetColor {
   name : String
   light : String // ライトモード用
   dark : String // ダークモード用
-} derive(Debug, Eq)
+}
 
 ///|
 /// プリセットカラー一覧
@@ -171,6 +179,7 @@ pub fn preset_colors() -> Array[PresetColor] {
 
 ///|
 /// 共通スタイル属性
+#derive(Debug, Eq)
 pub(all) struct Style {
   fill : String? // 塗りつぶし色 (e.g., "#ff0000", "none")
   stroke : String? // 線の色
@@ -180,7 +189,7 @@ pub(all) struct Style {
   marker_start : ArrowType? // 始点の矢印
   marker_end : ArrowType? // 終点の矢印
   font_family : String? // フォント (e.g., "sans-serif", "serif", "monospace")
-} derive(Debug, Eq)
+}
 
 ///|
 /// デフォルトスタイル
@@ -199,6 +208,7 @@ pub fn Style::default() -> Style {
 
 ///|
 /// 図形の種類
+#derive(Debug, Eq)
 pub(all) enum ShapeType {
   /// 矩形: width, height, rx (角丸X), ry (角丸Y)
   Rect(Double, Double, Double?, Double?)
@@ -214,7 +224,7 @@ pub(all) enum ShapeType {
   Path(String, Double, Double, Double, Double)
   /// テキスト: 内容, フォントサイズ
   Text(String, Double?)
-} derive(Debug, Eq)
+}
 
 ///|
 /// 図形が有効（生成可能）かどうかを判定
@@ -358,6 +368,7 @@ pub fn ShapeType::config(self : ShapeType) -> ShapeConfig {
 
 ///|
 /// 図形要素
+#derive(Debug, Eq)
 pub(all) struct Element {
   id : String // 一意な識別子
   x : Double // 基準 X 座標
@@ -367,7 +378,7 @@ pub(all) struct Element {
   transform : String? // SVG transform 属性
   parent_id : String? // 親要素の ID（グループ化用）
   connections : LineConnections? // 線の接続情報（Line のみ使用）
-} derive(Debug, Eq)
+}
 
 ///|
 /// 新しい要素を作成
@@ -603,12 +614,13 @@ pub fn Element::find_nearest_anchor(
 
 ///|
 /// バウンディングボックス
+#derive(Debug, Eq)
 pub(all) struct BoundingBox {
   x : Double
   y : Double
   width : Double
   height : Double
-} derive(Debug, Eq)
+}
 
 ///|
 /// ポイントがバウンディングボックス内にあるか判定
@@ -621,6 +633,7 @@ pub fn BoundingBox::contains(self : BoundingBox, p : Point) -> Bool {
 
 ///|
 /// リサイズハンドルの位置
+#derive(Debug, Eq)
 pub(all) enum HandlePosition {
   NW // 左上
   NE // 右上
@@ -628,16 +641,17 @@ pub(all) enum HandlePosition {
   SE // 右下
   LineStart // 線の始点
   LineEnd // 線の終点
-} derive(Debug, Eq)
+}
 
 ///|
 /// 矩形のリサイズ計算結果
+#derive(Debug, Eq)
 pub(all) struct RectResizeResult {
   x : Double
   y : Double
   width : Double
   height : Double
-} derive(Debug, Eq)
+}
 
 ///|
 /// 矩形のリサイズを計算（純粋関数）
@@ -705,12 +719,13 @@ pub fn calc_circle_resize(
 
 ///|
 /// 楕円リサイズ結果
+#derive(Debug, Eq)
 pub(all) struct EllipseResizeResult {
   cx : Double
   cy : Double
   rx : Double
   ry : Double
-} derive(Debug, Eq)
+}
 
 ///|
 /// 楕円のリサイズを計算（純粋関数）
@@ -749,12 +764,13 @@ pub fn calc_ellipse_resize(
 
 ///|
 /// Line リサイズ結果
+#derive(Debug, Eq)
 pub(all) struct LineResizeResult {
   x1 : Double
   y1 : Double
   x2 : Double
   y2 : Double
-} derive(Debug, Eq)
+}
 
 ///|
 /// Line のリサイズを計算（純粋関数）
@@ -778,9 +794,10 @@ pub fn calc_line_resize(
 
 ///|
 /// Text リサイズ結果
+#derive(Debug, Eq)
 pub(all) struct TextResizeResult {
   font_size : Double
-} derive(Debug, Eq)
+}
 
 ///|
 /// Text のリサイズを計算（純粋関数）
@@ -808,8 +825,8 @@ pub fn calc_text_resize(
 /// 配列内の要素を新しいインデックスに移動
 pub fn[T] reorder_array(
   arr : Array[T],
-  from_idx : Int,
-  to_idx : Int,
+  from_idx : Int32,
+  to_idx : Int32,
 ) -> Array[T] {
   guard from_idx >= 0 && from_idx < arr.length() else { return arr }
   guard to_idx >= 0 && to_idx < arr.length() else { return arr }
@@ -837,7 +854,7 @@ pub fn[T] reorder_array(
 
 ///|
 /// 配列の並べ替え計算（bring_forward相当）
-pub fn calc_bring_forward(current_idx : Int, length : Int) -> Int? {
+pub fn calc_bring_forward(current_idx : Int32, length : Int32) -> Int32? {
   guard current_idx >= 0 && current_idx < length else { return None }
   let new_idx = current_idx + 1
   guard new_idx < length else { return None }
@@ -846,7 +863,7 @@ pub fn calc_bring_forward(current_idx : Int, length : Int) -> Int? {
 
 ///|
 /// 配列の並べ替え計算（send_backward相当）
-pub fn calc_send_backward(current_idx : Int, length : Int) -> Int? {
+pub fn calc_send_backward(current_idx : Int32, length : Int32) -> Int32? {
   guard current_idx >= 0 && current_idx < length else { return None }
   guard current_idx > 0 else { return None }
   Some(current_idx - 1)
@@ -854,7 +871,7 @@ pub fn calc_send_backward(current_idx : Int, length : Int) -> Int? {
 
 ///|
 /// 配列の並べ替え計算（bring_to_front相当）
-pub fn calc_bring_to_front(current_idx : Int, length : Int) -> Int? {
+pub fn calc_bring_to_front(current_idx : Int32, length : Int32) -> Int32? {
   guard current_idx >= 0 && current_idx < length else { return None }
   let new_idx = length - 1
   guard current_idx != new_idx else { return None }
@@ -863,7 +880,7 @@ pub fn calc_bring_to_front(current_idx : Int, length : Int) -> Int? {
 
 ///|
 /// 配列の並べ替え計算（send_to_back相当）
-pub fn calc_send_to_back(current_idx : Int, length : Int) -> Int? {
+pub fn calc_send_to_back(current_idx : Int32, length : Int32) -> Int32? {
   guard current_idx >= 0 && current_idx < length else { return None }
   guard current_idx != 0 else { return None }
   Some(0)
@@ -871,11 +888,12 @@ pub fn calc_send_to_back(current_idx : Int, length : Int) -> Int? {
 
 ///|
 /// Viewport (表示領域) 座標変換
+#derive(Debug, Eq)
 pub(all) struct Viewport {
   scroll_x : Double
   scroll_y : Double
   zoom : Double // 1.0 = 100%
-} derive(Debug, Eq)
+}
 
 ///|
 /// デフォルトビューポート
@@ -915,6 +933,7 @@ pub fn Viewport::scene_to_screen(
 
 ///|
 /// ドラッグ状態
+#derive(Debug, Eq)
 pub(all) struct DragState {
   element_id : String // ドラッグ中の要素 ID
   start_x : Double // ドラッグ開始時の要素 X
@@ -924,20 +943,22 @@ pub(all) struct DragState {
   start_shape : ShapeType? // Line の場合、開始時の形状を保存
   start_connections : LineConnections? // Line の場合、開始時の接続情報を保存
   connected_start_positions : Array[(String, Double, Double)] // 接続要素の開始位置
-} derive(Debug, Eq)
+}
 
 ///|
 /// コンテキストメニューの状態
+#derive(Debug, Eq)
 pub(all) struct ContextMenu {
   x : Double // メニュー表示位置 X（スクリーン座標）
   y : Double // メニュー表示位置 Y（スクリーン座標）
   scene_x : Double // シーン座標 X（図形挿入用）
   scene_y : Double // シーン座標 Y（図形挿入用）
   target_id : String? // 右クリック対象の要素 ID（None = 空白部分）
-} derive(Debug, Eq)
+}
 
 ///|
 /// リサイズ状態
+#derive(Debug, Eq)
 pub(all) struct ResizeState {
   element_id : String // リサイズ中の要素 ID
   handle : HandlePosition // ドラッグ中のハンドル
@@ -946,16 +967,17 @@ pub(all) struct ResizeState {
   start_shape : ShapeType // リサイズ開始時の形状
   mouse_start_x : Double // マウス開始位置 X
   mouse_start_y : Double // マウス開始位置 Y
-} derive(Debug, Eq)
+}
 
 ///|
 /// 矩形選択状態
+#derive(Debug, Eq)
 pub(all) struct BoxSelectState {
   start_x : Double // 選択開始 X（シーン座標）
   start_y : Double // 選択開始 Y（シーン座標）
   current_x : Double // 現在の X（シーン座標）
   current_y : Double // 現在の Y（シーン座標）
-} derive(Debug, Eq)
+}
 
 ///|
 /// 矩形選択のバウンディングボックスを取得
@@ -985,16 +1007,18 @@ pub fn BoxSelectState::to_bbox(self : BoxSelectState) -> BoundingBox {
 
 ///|
 /// 複数要素のドラッグ状態
+#derive(Debug, Eq)
 pub(all) struct MultiDragState {
   element_ids : Array[String] // ドラッグ中の要素 ID リスト
   start_positions : Array[(String, Double, Double)] // 各要素の開始位置 (id, x, y)
   line_endpoints : Array[(String, Double, Double)] // Line の終点初期値 (id, x2, y2)
   mouse_start_x : Double // マウス開始位置 X
   mouse_start_y : Double // マウス開始位置 Y
-} derive(Debug, Eq)
+}
 
 ///|
 /// テキスト編集状態
+#derive(Debug, Eq)
 pub(all) struct TextEditState {
   parent_id : String // 親要素のID
   x : Double // 入力欄のX座標（シーン座標）
@@ -1002,7 +1026,7 @@ pub(all) struct TextEditState {
   editing_id : String? // 編集中のテキスト要素ID（None = 新規作成）
   initial_text : String // 初期テキスト（編集時は既存の内容）
   font_size : Double? // フォントサイズ（None = デフォルト16px）
-} derive(Debug, Eq)
+}
 
 ///|
 /// ドラッグ位置を計算（純粋関数）
@@ -1061,7 +1085,7 @@ pub fn find_elements_in_box(
 pub fn snap_to_grid(
   x : Double,
   y : Double,
-  grid_size : Int,
+  grid_size : Int32,
   enabled : Bool,
 ) -> (Double, Double) {
   if !enabled {
@@ -1181,13 +1205,14 @@ pub fn LineConnections::get_connected_ids(
 
 ///|
 /// 接続ラインの更新結果
+#derive(Debug, Eq)
 pub(all) struct ConnectedLineUpdate {
   line_id : String
   new_x : Double
   new_y : Double
   new_x2 : Double
   new_y2 : Double
-} derive(Debug, Eq)
+}
 
 ///|
 /// 要素移動後の接続ラインの新座標を計算（純粋関数）
@@ -1251,11 +1276,12 @@ pub fn calc_connected_line_updates(
 
 ///|
 /// 子要素の移動後座標を計算（純粋関数）
+#derive(Debug, Eq)
 pub(all) struct ChildMoveResult {
   child_id : String
   new_x : Double
   new_y : Double
-} derive(Debug, Eq)
+}
 
 ///|
 /// 親要素移動時の子要素の新座標を計算
@@ -1342,11 +1368,12 @@ pub fn apply_element_move(
 
 ///|
 /// 接続ポイント検索結果
+#derive(Debug, Eq)
 pub(all) struct NearestConnectionResult {
   element : Element
   anchor : Anchor
   point : Point
-} derive(Debug, Eq)
+}
 
 ///|
 /// 指定座標から最も近い接続ポイントを探す（純粋関数）
@@ -1441,13 +1468,14 @@ pub fn round_element_coords(el : Element) -> Element {
 
 ///|
 /// Line の更新後座標
+#derive(Debug, Eq)
 pub(all) struct LineCoords {
   id : String
   x : Double
   y : Double
   x2 : Double
   y2 : Double
-} derive(Debug, Eq)
+}
 
 ///|
 /// LineCoords からアンカーポイントを計算

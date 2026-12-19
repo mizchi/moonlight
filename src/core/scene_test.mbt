@@ -1,3 +1,6 @@
+///|
+using @core {type EditorState, execute_command, redo_command, undo_command}
+
 // EditorState のテスト
 
 // ============================================================

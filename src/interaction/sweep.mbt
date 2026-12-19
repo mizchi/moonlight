@@ -36,6 +36,7 @@ pub fn endpoint_name(endpoint : Endpoint) -> String {
 
 ///|
 /// 網羅チェックで見つかった問題
+#derive(Debug, Eq)
 pub(all) enum JointProblem {
   /// 距離: 端点がアンカーから離れた、または結合先が消えた
   Broken(JointViolation)
@@ -43,7 +44,7 @@ pub(all) enum JointProblem {
   Lost(String)
   /// トポロジー: 操作の前に無かったジョイントが増えた
   Gained(String)
-} derive(Debug, Eq)
+}
 
 ///|
 /// 問題を一行で説明する
@@ -64,8 +65,8 @@ pub fn JointProblem::describe(self : JointProblem) -> String {
 pub fn check_joints(
   before : Scene,
   after : Scene,
-  released? : Array[(String, Endpoint)] = [],
-  tolerance? : Double = 0.5,
+  released~ : Array[(String, Endpoint)] = [],
+  tolerance~ : Double = 0.5,
 ) -> Array[JointProblem] {
   let problems : Array[JointProblem] = []
   for v in after.joint_violations(tolerance~) {
@@ -97,13 +98,13 @@ pub fn check_joints(
 
 ///|
 /// 端点ひとつが取りうる結合先の数（自由・図形 n 個・他の線 m-1 本の両端）
-pub fn endpoint_choice_count(n_shapes : Int, n_lines : Int) -> Int {
+pub fn endpoint_choice_count(n_shapes : Int32, n_lines : Int32) -> Int32 {
   1 + n_shapes + 2 * (n_lines - 1)
 }
 
 ///|
 /// 図形 n 個・線 m 本で作れる張り方の総数
-pub fn topology_count(n_shapes : Int, n_lines : Int) -> Int {
+pub fn topology_count(n_shapes : Int32, n_lines : Int32) -> Int32 {
   let k = endpoint_choice_count(n_shapes, n_lines)
   let mut total = 1
   for _ in 0..<(2 * n_lines) {
@@ -116,9 +117,9 @@ pub fn topology_count(n_shapes : Int, n_lines : Int) -> Int {
 /// 列挙用の結合先
 priv enum SweepTarget {
   Free
-  OnShape(Int, @model.Anchor)
+  OnShape(Int32, @model.Anchor)
   /// 相手の端点の通し番号（線 l の始点が 2l、終点が 2l+1）
-  OnLine(Int)
+  OnLine(Int32)
 }
 
 ///|
@@ -146,11 +147,11 @@ fn shape_anchor_choices(el : @model.Element) -> Array[@model.Anchor] {
 /// 図形の寸法は既定で奇数にしてあり、アンカーが .5 の座標に来る。
 /// 丸めの漏れを拾うため。
 pub fn build_topology(
-  n_shapes : Int,
-  n_lines : Int,
-  code : Int,
-  width? : Double = 91.0,
-  height? : Double = 71.0,
+  n_shapes : Int32,
+  n_lines : Int32,
+  code : Int32,
+  width~ : Double = 91.0,
+  height~ : Double = 71.0,
 ) -> Scene {
   let kinds = all_shape_kinds()
   let shapes : Array[@model.Element] = []
@@ -189,7 +190,7 @@ pub fn build_topology(
     targets.push(target)
   }
   // 自由端の既定位置（線ごとに離しておく）
-  let default_point = fn(j : Int) -> @model.Point {
+  let default_point = fn(j : Int32) -> @model.Point {
     let l = (j / 2).to_double()
     if j % 2 == 0 {
       { x: 40.0 + 150.0 * l, y: 380.0, }
@@ -198,8 +199,8 @@ pub fn build_topology(
     }
   }
   // 端点から結合をたどって根の座標を得る
-  let resolve = fn(from : Int) -> @model.Point {
-    let path : Array[Int] = []
+  let resolve = fn(from : Int32) -> @model.Point {
+    let path : Array[Int32] = []
     let mut j = from
     for _ in 0..<=n_ends {
       match targets[j] {

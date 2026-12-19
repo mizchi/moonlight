@@ -5,10 +5,10 @@ using @element {div, button, text, text_dyn, events, show, input}
 
 ///|
 /// キャンバスサイズ
-let canvas_width : Int = 400
+let canvas_width : Int32 = 400
 
 ///|
-let canvas_height : Int = 300
+let canvas_height : Int32 = 300
 
 ///|
 /// IndexedDB 設定
@@ -22,7 +22,7 @@ let scene_key : String = "current"
 
 ///|
 /// ID カウンター（Signal で管理）
-fn create_id_counter() -> @luna.Signal[Int] {
+fn create_id_counter() -> @luna.Signal[Int32] {
   @luna.signal(0)
 }
 
@@ -33,10 +33,10 @@ fn create_id_counter() -> @luna.Signal[Int] {
 ///|
 /// エディタオプション（JavaScript から渡される）
 pub struct EmbedOptions {
-  width : Int // キャンバス幅（ピクセル）
-  height : Int // キャンバス高さ（ピクセル）
-  doc_width : Int // ドキュメント幅（viewBox）
-  doc_height : Int // ドキュメント高さ（viewBox）
+  width : Int32 // キャンバス幅（ピクセル）
+  height : Int32 // キャンバス高さ（ピクセル）
+  doc_width : Int32 // ドキュメント幅（viewBox）
+  doc_height : Int32 // ドキュメント高さ（viewBox）
   zoom : Double // 初期ズーム
   theme : String
   is_readonly : Bool
@@ -85,8 +85,8 @@ pub fn EmbedOptions::from_js(js_obj : @js.Any) -> EmbedOptions {
 extern "js" fn get_int_or_default(
   obj : @js.Any,
   key : String,
-  default_val : Int,
-) -> Int =
+  default_val : Int32,
+) -> Int32 =
   #| (obj, key, def) => typeof obj[key] === 'number' ? obj[key] : def
 
 ///|
@@ -123,7 +123,7 @@ extern "js" fn is_string_ffi(val : @js.Any) -> Bool =
 
 ///|
 /// PointerEvent から pointerId を取得
-extern "js" fn get_pointer_id(e : @js.Any) -> Int =
+extern "js" fn get_pointer_id(e : @js.Any) -> Int32 =
   #| (e) => e.pointerId || 0
 
 ///|
@@ -224,8 +224,8 @@ pub fn create_js_editor(container : @js.Any, options : EmbedOptions) -> @js.Any 
 /// エディタハンドルを作成（JavaScript オブジェクト）
 fn create_editor_handle_js(
   state : @core.EditorState,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> @js.Any {
   let export_svg = fn() -> String {
     let bg_color = match state.theme_mode.get() {
@@ -266,13 +266,17 @@ fn create_editor_handle_js(
   let clear = fn() -> Unit { state.elements.set([]) }
   let has_focus = fn() -> Bool { state.has_focus.get() }
   // 選択 API
-  let select = fn(ids : Array[String]) -> Unit { state.selected_ids.set(ids) }
+  let select = fn(ids : FixedArray[String]) -> Unit {
+    state.selected_ids.set(Array::from_fixed_array(ids))
+  }
   let select_all = fn() -> Unit {
     let all_ids = state.elements.get().map(fn(el) { el.id })
     state.selected_ids.set(all_ids)
   }
   let deselect = fn() -> Unit { state.selected_ids.set([]) }
-  let get_selected_ids = fn() -> Array[String] { state.selected_ids.get() }
+  let get_selected_ids = fn() -> FixedArray[String] {
+    FixedArray::from_array(state.selected_ids.get()[:])
+  }
   // フォーカス API
   // フラグだけ立てても keydown はコンテナまで上がってこないので、DOM 側の
   // フォーカスも一緒に移す
@@ -282,8 +286,10 @@ fn create_editor_handle_js(
   }
   let blur = fn() -> Unit { state.has_focus.set(false) }
   // 要素操作 API
-  let get_elements = fn() -> Array[@model.Element] { state.elements.get() }
-  let delete_elements = fn(ids : Array[String]) -> Unit {
+  let get_elements = fn() -> FixedArray[@model.Element] {
+    FixedArray::from_array(state.elements.get()[:])
+  }
+  let delete_elements = fn(ids : FixedArray[String]) -> Unit {
     state.elements.update(fn(els) {
       els.filter(fn(el) { !ids.contains(el.id) })
     })
@@ -324,14 +330,14 @@ extern "js" fn create_editor_handle_ffi(
   import_svg : (String) -> Bool,
   clear : () -> Unit,
   has_focus : () -> Bool,
-  select : (Array[String]) -> Unit,
+  select : (FixedArray[String]) -> Unit,
   select_all : () -> Unit,
   deselect : () -> Unit,
-  get_selected_ids : () -> Array[String],
+  get_selected_ids : () -> FixedArray[String],
   focus : () -> Unit,
   blur : () -> Unit,
-  get_elements : () -> Array[@model.Element],
-  delete_elements : (Array[String]) -> Unit,
+  get_elements : () -> FixedArray[@model.Element],
+  delete_elements : (FixedArray[String]) -> Unit,
   set_mode : (String) -> Unit,
   get_mode : () -> String,
   set_readonly : (Bool) -> Unit,
@@ -362,7 +368,7 @@ extern "js" fn create_editor_handle_ffi(
   #|   select: (ids) => select(toIdArray(ids)),
   #|   selectAll: selectAll,
   #|   deselect: deselect,
-  #|   getSelectedIds: () => toIdArray(getSelectedIds()),
+  #|   getSelectedIds: getSelectedIds,
   #|   // フォーカス API
   #|   focus: focus,
   #|   blur: blur,
@@ -454,15 +460,11 @@ fn setup_handle_events(state : @core.EditorState, handle : @js.Any) -> Unit {
   let prev_selected : Ref[Array[String]] = { val: [], }
   let _ = @luna.effect(fn() {
     let selected = state.selected_ids.get()
-    if selected.length() > 0 && prev_selected.val.length() == 0 {
-      // 選択開始
-      fire_select(handle, to_fixed_strings(selected))
-    } else if selected.length() == 0 && prev_selected.val.length() > 0 {
+    if selected.length() > 0 {
+      fire_select(handle, FixedArray::from_array(selected[:]))
+    } else if prev_selected.val.length() > 0 {
       // 選択解除
       fire_deselect(handle)
-    } else if selected.length() > 0 {
-      // 選択変更
-      fire_select(handle, to_fixed_strings(selected))
     }
     prev_selected.val = selected
   })
@@ -496,16 +498,6 @@ fn setup_handle_events(state : @core.EditorState, handle : @js.Any) -> Unit {
 /// イベント発火用 FFI
 extern "js" fn fire_change(handle : @js.Any) =
   #| (h) => h._fireChange()
-
-///|
-/// JS FFI 境界では `Array` が非推奨なため `FixedArray` に詰め替える
-fn to_fixed_strings(xs : Array[String]) -> FixedArray[String] {
-  let out : FixedArray[String] = FixedArray::make(xs.length(), "")
-  for i, x in xs {
-    out[i] = x
-  }
-  out
-}
 
 ///|
 extern "js" fn fire_select(handle : @js.Any, ids : FixedArray[String]) =
@@ -722,7 +714,7 @@ fn editor_app() -> @element.DomNode {
   let double_click_threshold : Double = 300.0
 
   // アクティブポインター追跡（ピンチズーム用）
-  let active_pointers : Ref[Map[Int, @model.Point]] = { val: {}, }
+  let active_pointers : Ref[Map[Int32, @model.Point]] = { val: {}, }
 
   // テキスト入力を確定するコールバック
   let commit_text_input = fn(text_content : String) {
@@ -839,7 +831,7 @@ fn create_pointerdown_handler(
   last_click_time : Ref[Double],
   last_click_element : Ref[String],
   double_click_threshold : Double,
-  active_pointers : Ref[Map[Int, @model.Point]],
+  active_pointers : Ref[Map[Int32, @model.Point]],
 ) -> (@js.Any) -> Unit {
   fn(e) {
     // ポインターを追跡（ピンチズーム用）
@@ -849,7 +841,7 @@ fn create_pointerdown_handler(
 
     // 2本指でピンチズーム開始
     if active_pointers.val.length() == 2 {
-      let pointers : Array[(Int, @model.Point)] = active_pointers.val
+      let pointers : Array[(Int32, @model.Point)] = active_pointers.val
         .iter()
         .collect()
       let (id1, pos1) = pointers[0]
@@ -1210,11 +1202,11 @@ fn create_pointermove_handler(
   history : @model.History,
   get_screen_coords : (@js.Any) -> (Double, Double),
   get_scene_coords : (@js.Any) -> (Double, Double),
-  active_pointers : Ref[Map[Int, @model.Point]],
+  active_pointers : Ref[Map[Int32, @model.Point]],
 ) -> (@js.Any) -> Unit {
   fn(e) {
     // ボタンが離されているのにドラッグ中の場合は終了（領域外でリリースされた場合）
-    let buttons : Int = e._get("buttons").cast()
+    let buttons : Int32 = e._get("buttons").cast()
     if buttons == 0 {
       if state.drag_state.get() is Some(_) {
         state.end_drag()
@@ -1287,8 +1279,8 @@ fn create_pointerup_handler(
   state : @core.EditorState,
   history : @model.History,
   get_screen_coords : (@js.Any) -> (Double, Double),
-  active_pointers : Ref[Map[Int, @model.Point]],
-  new_id? : () -> String = fn() { "" },
+  active_pointers : Ref[Map[Int32, @model.Point]],
+  new_id~ : () -> String = fn() { "" },
 ) -> (@js.Any) -> Unit {
   let _ = get_screen_coords // unused but kept for consistency
   fn(e) {
@@ -1660,8 +1652,9 @@ fn render_editor_ui_vnode(
             // 横一列では 375px に収まらないため折り返す。
             "position: fixed; top: 8px; left: 8px; right: 8px; display: flex; flex-wrap: wrap; justify-content: center; gap: 4px; align-items: center; background: rgba(255,255,255,0.95); padding: 6px 8px; border: 1px solid #ddd; border-radius: 8px; font-size: 11px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 110; box-sizing: border-box;"
           } else {
-            // 右上のパネル開閉ボタン（32px + 余白）を避けて収まるように上限を置く
-            "position: fixed; top: 12px; left: 50%; transform: translateX(-50%); max-width: calc(100vw - 88px); box-sizing: border-box; display: flex; gap: 4px; align-items: center; background: rgba(255,255,255,0.95); padding: 6px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 11px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 110;"
+            // 中央から右に最大 25vw 伸びる分を確保し、パネルに重なるときだけ左に寄せる。
+            let inset = panel_inset(state)
+            "position: fixed; top: 12px; left: min(50vw, 75vw - \{inset}px); transform: translateX(-50%); max-width: 50vw; box-sizing: border-box; display: flex; gap: 4px; align-items: center; background: rgba(255,255,255,0.95); padding: 6px 12px; border: 1px solid #ddd; border-radius: 8px; font-size: 11px; box-shadow: 0 2px 8px rgba(0,0,0,0.15); z-index: 110;"
           }
         },
         [render_embedded_toolbar(state, history, new_id)],
@@ -1777,7 +1770,7 @@ pub fn render_editor_modal(
   let last_click_time : Ref[Double] = { val: 0.0, }
   let last_click_element : Ref[String] = { val: "", }
   let double_click_threshold : Double = 300.0
-  let active_pointers : Ref[Map[Int, @model.Point]] = { val: {}, }
+  let active_pointers : Ref[Map[Int32, @model.Point]] = { val: {}, }
   let commit_text_input = fn(text_content : String) {
     commit_text_edit(state, history, new_id, text_content)
   }
@@ -1905,7 +1898,7 @@ fn embedded_editor_app(
   let last_click_time : Ref[Double] = { val: 0.0, }
   let last_click_element : Ref[String] = { val: "", }
   let double_click_threshold : Double = 300.0
-  let active_pointers : Ref[Map[Int, @model.Point]] = { val: {}, }
+  let active_pointers : Ref[Map[Int32, @model.Point]] = { val: {}, }
   let commit_text_input = fn(text_content : String) {
     commit_text_edit(state, history, new_id, text_content)
   }
@@ -1970,7 +1963,7 @@ fn get_color_luminance(hex : String) -> Double {
 
 ///|
 /// 16進数文字を数値に変換
-fn hex_char_to_int(c : Char) -> Int {
+fn hex_char_to_int(c : Char) -> Int32 {
   match c {
     '0' => 0
     '1' => 1
@@ -2395,7 +2388,7 @@ fn render_embedded_toolbar(
                   } else {
                     @model.Theme::light()
                   }
-                  let base = "display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 6px; cursor: pointer; border: 1px solid; border-radius: 4px; min-width: 36px; height: 40px;"
+                  let base = "display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 2px; padding: 4px 6px; cursor: pointer; border-width: 1px; border-style: solid; border-radius: 4px; min-width: 36px; height: 40px;"
                   if enabled {
                     let enabled_bg = if is_dark { "#1e3a5f" } else { "#e3f2fd" }
                     let enabled_border = if is_dark {

@@ -100,7 +100,7 @@ fn add_marker_attrs(
 pub fn render_element(
   el : @model.Element,
   is_selected : Bool,
-  parent? : @model.Element? = None,
+  parent~ : @model.Element? = None,
 ) -> @js.Any {
   let attrs : Array[(String, String)] = []
   // data-id 属性（イベント処理用）
@@ -292,8 +292,8 @@ pub fn render_element(
 ///|
 /// SVG コンテナを作成（イベントハンドラ付き）
 pub fn render_svg_container(
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   on_pointerdown : (@js.Any) -> Unit,
   on_pointermove : (@js.Any) -> Unit,
   on_pointerup : (@js.Any) -> Unit,
@@ -353,8 +353,8 @@ pub fn create_arrow_defs() -> @js.Any {
 ///|
 /// SVG コンテナを作成（ビューポート対応）
 pub fn render_svg_container_with_viewport(
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   viewport : @model.Viewport,
   on_pointerdown : (@js.Any) -> Unit,
   on_pointermove : (@js.Any) -> Unit,
@@ -403,9 +403,9 @@ pub fn svg_to_dom_node(svg : @js.Any) -> @element.DomNode {
 ///|
 /// グリッド線を描画
 pub fn render_grid(
-  width : Int,
-  height : Int,
-  grid_size : Int,
+  width : Int32,
+  height : Int32,
+  grid_size : Int32,
   viewport : @model.Viewport,
 ) -> Array[@js.Any] {
   let lines : Array[@js.Any] = []
@@ -730,8 +730,8 @@ pub fn render_canvas_background(
   doc_width : Double,
   doc_height : Double,
   viewport : @model.Viewport,
-  screen_width : Int,
-  screen_height : Int,
+  screen_width : Int32,
+  screen_height : Int32,
   is_dark_theme : Bool,
 ) -> Array[@js.Any] {
   let result : Array[@js.Any] = []
@@ -888,7 +888,7 @@ fn create_svg_node(
 pub fn render_element_node(
   el : @model.Element,
   is_selected : Bool,
-  parent? : @model.Element? = None,
+  parent~ : @model.Element? = None,
 ) -> @element.DomNode {
   let attrs : Array[(String, String)] = []
   attrs.push(("data-id", el.id))
@@ -1154,9 +1154,9 @@ pub fn create_arrow_defs_node() -> @element.DomNode {
 ///|
 /// グリッド線を DomNode として作成
 pub fn render_grid_nodes(
-  width : Int,
-  height : Int,
-  grid_size : Int,
+  width : Int32,
+  height : Int32,
+  grid_size : Int32,
   viewport : @model.Viewport,
 ) -> Array[@element.DomNode] {
   let lines : Array[@element.DomNode] = []

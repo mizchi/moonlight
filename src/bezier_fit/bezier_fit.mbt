@@ -7,28 +7,31 @@
 
 ///|
 /// 2D 座標点
+#derive(Debug, Eq)
 pub(all) struct Point {
   x : Double
   y : Double
-} derive(Debug, Eq)
+}
 
 ///|
 /// ベジェセグメント（3次ベジェ曲線）
 /// p0: 始点, c1: 制御点1, c2: 制御点2, p3: 終点
+#derive(Debug, Eq)
 pub(all) struct BezierSegment {
   p0 : Point
   c1 : Point
   c2 : Point
   p3 : Point
-} derive(Debug, Eq)
+}
 
 ///|
 /// 近似オプション
+#derive(Debug, Eq)
 pub(all) struct Options {
   min_resample_dist : Double // リサンプリング最小距離（デフォルト: 2.0）
   epsilon : Double // RDP 簡略化の許容誤差（デフォルト: 1.0）
   max_error : Double // ベジェフィットの最大誤差（デフォルト: 4.0）
-} derive(Debug, Eq)
+}
 
 ///|
 /// デフォルトオプション
@@ -162,8 +165,8 @@ pub fn rdp_simplify(points : Array[Point], epsilon : Double) -> Array[Point] {
 ///|
 fn rdp_recursive(
   points : Array[Point],
-  start : Int,
-  end : Int,
+  start : Int32,
+  end : Int32,
   epsilon : Double,
 ) -> Array[Point] {
   if end - start <= 1 {
@@ -229,7 +232,7 @@ fn create_line_segment(p0 : Point, p3 : Point) -> BezierSegment {
 }
 
 ///|
-fn compute_left_tangent(points : Array[Point], index : Int) -> Point {
+fn compute_left_tangent(points : Array[Point], index : Int32) -> Point {
   if index + 1 < points.length() {
     points[index + 1].sub(points[index]).normalize()
   } else {
@@ -238,7 +241,7 @@ fn compute_left_tangent(points : Array[Point], index : Int) -> Point {
 }
 
 ///|
-fn compute_right_tangent(points : Array[Point], index : Int) -> Point {
+fn compute_right_tangent(points : Array[Point], index : Int32) -> Point {
   if index > 0 {
     points[index - 1].sub(points[index]).normalize()
   } else {
@@ -247,7 +250,7 @@ fn compute_right_tangent(points : Array[Point], index : Int) -> Point {
 }
 
 ///|
-fn compute_center_tangent(points : Array[Point], index : Int) -> Point {
+fn compute_center_tangent(points : Array[Point], index : Int32) -> Point {
   let v1 = if index > 0 { points[index].sub(points[index - 1]) } else { zero() }
   let v2 = if index + 1 < points.length() {
     points[index + 1].sub(points[index])
@@ -260,8 +263,8 @@ fn compute_center_tangent(points : Array[Point], index : Int) -> Point {
 ///|
 fn fit_cubic(
   points : Array[Point],
-  first : Int,
-  last : Int,
+  first : Int32,
+  last : Int32,
   left_tangent : Point,
   right_tangent : Point,
   max_error : Double,
@@ -303,9 +306,9 @@ fn fit_cubic(
 ///|
 fn split_and_fit(
   points : Array[Point],
-  first : Int,
-  last : Int,
-  split_point : Int,
+  first : Int32,
+  last : Int32,
+  split_point : Int32,
   left_tangent : Point,
   right_tangent : Point,
   max_error : Double,
@@ -335,8 +338,8 @@ fn split_and_fit(
 ///|
 fn chord_length_parameterize(
   points : Array[Point],
-  first : Int,
-  last : Int,
+  first : Int32,
+  last : Int32,
 ) -> Array[Double] {
   let n = last - first + 1
   let u : Array[Double] = Array::make(n, 0.0)
@@ -356,8 +359,8 @@ fn chord_length_parameterize(
 ///|
 fn generate_bezier(
   points : Array[Point],
-  first : Int,
-  last : Int,
+  first : Int32,
+  last : Int32,
   u : Array[Double],
   left_tangent : Point,
   right_tangent : Point,
@@ -432,11 +435,11 @@ pub fn bezier_point(seg : BezierSegment, t : Double) -> Point {
 ///|
 fn compute_max_error(
   points : Array[Point],
-  first : Int,
-  last : Int,
+  first : Int32,
+  last : Int32,
   bezier : BezierSegment,
   u : Array[Double],
-) -> (Double, Int) {
+) -> (Double, Int32) {
   let mut max_dist = 0.0
   let mut split_point = (last - first + 1) / 2 + first
   for i = 1; i < last - first; i = i + 1 {
@@ -454,8 +457,8 @@ fn compute_max_error(
 ///|
 fn reparameterize(
   points : Array[Point],
-  first : Int,
-  last : Int,
+  first : Int32,
+  last : Int32,
   u : Array[Double],
   bezier : BezierSegment,
 ) -> Array[Double] {
@@ -488,7 +491,11 @@ fn newton_raphson_root(bezier : BezierSegment, p : Point, u : Double) -> Double 
 }
 
 ///|
-fn bezier_derivative(bezier : BezierSegment, t : Double, order : Int) -> Point {
+fn bezier_derivative(
+  bezier : BezierSegment,
+  t : Double,
+  order : Int32,
+) -> Point {
   if order == 1 {
     let mt = 1.0 - t
     let mt2 = mt * mt
@@ -571,7 +578,7 @@ pub fn approximate(raw_points : Array[Point], options : Options) -> String {
 /// ベジェセグメントを点列に変換（サンプリング）
 pub fn segments_to_points(
   segments : Array[BezierSegment],
-  samples_per_segment : Int,
+  samples_per_segment : Int32,
 ) -> Array[Point] {
   let result : Array[Point] = []
   for seg in segments {
@@ -640,7 +647,7 @@ pub fn split_segment(
 /// t: セグメント内の分割位置 (0.0 ~ 1.0)
 pub fn insert_anchor(
   segments : Array[BezierSegment],
-  seg_idx : Int,
+  seg_idx : Int32,
   t : Double,
 ) -> Array[BezierSegment] {
   if seg_idx < 0 || seg_idx >= segments.length() {
@@ -665,7 +672,7 @@ pub fn insert_anchor(
 /// 注: anchor_idx=0 は先頭、anchor_idx=segments.length() は末尾
 pub fn delete_anchor(
   segments : Array[BezierSegment],
-  anchor_idx : Int,
+  anchor_idx : Int32,
 ) -> Array[BezierSegment] {
   if segments.length() <= 1 {
     return segments.copy()
@@ -735,7 +742,7 @@ pub fn merge_paths(
 /// split_idx: 分割位置（このインデックスのセグメントから後ろが新しいパスになる）
 pub fn split_path(
   segments : Array[BezierSegment],
-  split_idx : Int,
+  split_idx : Int32,
 ) -> (Array[BezierSegment], Array[BezierSegment]) {
   if split_idx <= 0 {
     return ([], segments.copy())
@@ -759,7 +766,7 @@ pub fn split_path(
 /// anchor_idx: 分割するアンカーのインデックス
 pub fn disconnect_at_anchor(
   segments : Array[BezierSegment],
-  anchor_idx : Int,
+  anchor_idx : Int32,
 ) -> (Array[BezierSegment], Array[BezierSegment]) {
   split_path(segments, anchor_idx)
 }
@@ -772,7 +779,7 @@ pub fn disconnect_at_anchor(
 /// セグメント列を点列に戻してベジェ近似をやり直す
 pub fn refit(
   segments : Array[BezierSegment],
-  samples_per_segment : Int,
+  samples_per_segment : Int32,
   options : Options,
 ) -> Array[BezierSegment] {
   if segments.length() == 0 {
@@ -790,9 +797,9 @@ pub fn refit(
 /// 指定範囲のセグメントのみ再計算
 pub fn refit_range(
   segments : Array[BezierSegment],
-  start_idx : Int,
-  end_idx : Int,
-  samples_per_segment : Int,
+  start_idx : Int32,
+  end_idx : Int32,
+  samples_per_segment : Int32,
   options : Options,
 ) -> Array[BezierSegment] {
   let start = if start_idx < 0 { 0 } else { start_idx }

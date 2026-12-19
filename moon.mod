@@ -3,10 +3,10 @@ name = "mizchi/moonlight"
 version = "0.1.3"
 
 import {
-  "mizchi/luna@0.25.0",
-  "mizchi/js@0.12.2",
-  "mizchi/js_browser@0.12.2",
-  "mizchi/signals@0.6.5",
+  "mizchi/luna@0.26.2",
+  "mizchi/js_core@0.13.1",
+  "mizchi/js_browser@0.13.1",
+  "mizchi/signals@0.6.6",
 }
 
 readme = "README.md"

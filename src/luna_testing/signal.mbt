@@ -52,7 +52,7 @@ pub fn[T] tracker_last(tracker : SignalTracker[T]) -> T? {
 
 ///|
 /// 値の変更回数を取得
-pub fn[T] tracker_count(tracker : SignalTracker[T]) -> Int {
+pub fn[T] tracker_count(tracker : SignalTracker[T]) -> Int32 {
   tracker.values.length()
 }
 
@@ -63,14 +63,14 @@ pub fn[T] tracker_count(tracker : SignalTracker[T]) -> Int {
 ///|
 /// Effect の実行回数をカウントするカウンター
 pub struct EffectCounter {
-  mut count : Int
+  mut count : Int32
   cleanup : () -> Unit
 }
 
 ///|
 /// Effect の実行をカウント開始
 pub fn count_effect(effect_fn : () -> Unit) -> EffectCounter {
-  let counter : Ref[Int] = Ref(0)
+  let counter : Ref[Int32] = Ref(0)
   let cleanup = @resource.effect(fn() {
     effect_fn()
     counter.val = counter.val + 1
@@ -80,7 +80,7 @@ pub fn count_effect(effect_fn : () -> Unit) -> EffectCounter {
 
 ///|
 /// 現在のカウントを取得
-pub fn effect_get_count(counter : EffectCounter) -> Int {
+pub fn effect_get_count(counter : EffectCounter) -> Int32 {
   counter.count
 }
 
@@ -151,7 +151,7 @@ pub fn[T : Eq + Show] assert_tracked_values(
 
 ///|
 /// Effect カウンターの値を検証
-pub fn assert_effect_count(counter : EffectCounter, expected : Int) -> Unit {
+pub fn assert_effect_count(counter : EffectCounter, expected : Int32) -> Unit {
   let actual = counter.count
   if actual != expected {
     abort("Expected effect to run \{expected} times, but ran \{actual} times")

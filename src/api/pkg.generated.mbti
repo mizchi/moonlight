@@ -2,11 +2,11 @@
 package "mizchi/moonlight/api"
 
 import {
-  "mizchi/js/core",
+  "mizchi/js_core",
 }
 
 // Values
-pub fn createEditor(@core.Any, @core.Any) -> @core.Any
+pub fn createEditor(@js_core.Any, @js_core.Any) -> @js_core.Any
 
 // Errors
 
@@ -15,4 +15,3 @@ pub fn createEditor(@core.Any, @core.Any) -> @core.Any
 // Type aliases
 
 // Traits
-

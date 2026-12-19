@@ -2,8 +2,7 @@ import {
   "mizchi/moonlight/model",
   "mizchi/moonlight/interaction",
   "mizchi/luna",
-  "mizchi/signals",
-  "mizchi/js/core" @js,
+  "mizchi/js_core" @js,
 }
 
 supported_targets = "js"

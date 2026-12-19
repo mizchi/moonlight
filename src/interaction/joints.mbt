@@ -63,6 +63,7 @@ pub fn Scene::joint_anchor_point(self : Scene, joint : Joint) -> @model.Point? {
 
 ///|
 /// ジョイントが満たされない理由
+#derive(Debug, Eq)
 pub(all) enum JointFault {
   /// 端点座標が結合先アンカーからずれている
   Detached
@@ -70,10 +71,11 @@ pub(all) enum JointFault {
   MissingTarget
   /// 接続情報が線以外の要素に付いている
   NotALine
-} derive(Debug, Eq)
+}
 
 ///|
 /// ジョイント違反
+#derive(Debug, Eq)
 pub(all) struct JointViolation {
   joint : Joint
   fault : JointFault
@@ -83,7 +85,7 @@ pub(all) struct JointViolation {
   actual : @model.Point
   /// expected と actual の距離（Detached のときのみ意味を持つ）
   distance : Double
-} derive(Debug, Eq)
+}
 
 ///|
 /// 違反の理由を一行で説明する
@@ -111,7 +113,7 @@ pub fn JointViolation::describe(self : JointViolation) -> String {
 /// 空でなければ、どこかで接続の伝播が漏れている。
 pub fn Scene::joint_violations(
   self : Scene,
-  tolerance? : Double = 0.5,
+  tolerance~ : Double = 0.5,
 ) -> Array[JointViolation] {
   let zero : @model.Point = { x: 0.0, y: 0.0, }
   let out : Array[JointViolation] = []
@@ -150,7 +152,7 @@ pub fn Scene::joint_violations(
 /// 全ジョイントが幾何的に満たされているか
 pub fn Scene::joints_are_consistent(
   self : Scene,
-  tolerance? : Double = 0.5,
+  tolerance~ : Double = 0.5,
 ) -> Bool {
   self.joint_violations(tolerance~).length() == 0
 }

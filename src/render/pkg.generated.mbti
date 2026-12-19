@@ -14,13 +14,13 @@ pub fn element_to_svg_string(@model.Element) -> String
 
 pub fn element_to_svg_string_with_parent(@model.Element, String?) -> String
 
-pub fn elements_to_moonlight_svg(Array[@model.Element], Int, Int, String) -> String
+pub fn elements_to_moonlight_svg(Array[@model.Element], Int32, Int32, String) -> String
 
-pub fn elements_to_moonlight_svg_default(Array[@model.Element], Int, Int) -> String
+pub fn elements_to_moonlight_svg_default(Array[@model.Element], Int32, Int32) -> String
 
-pub fn elements_to_svg(Array[@model.Element], Int, Int) -> String
+pub fn elements_to_svg(Array[@model.Element], Int32, Int32) -> String
 
-pub fn elements_to_svg_with_options(Array[@model.Element], Int, Int, String) -> String
+pub fn elements_to_svg_with_options(Array[@model.Element], Int32, Int32, String) -> String
 
 pub fn generate_arrow_defs() -> String
 

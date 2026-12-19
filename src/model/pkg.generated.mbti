@@ -12,9 +12,9 @@ pub fn apply_element_move(Array[Element], String, Double, Double) -> Array[Eleme
 
 pub fn build_connection_graph(Array[Element]) -> ConnectionGraph
 
-pub fn calc_bring_forward(Int, Int) -> Int?
+pub fn calc_bring_forward(Int32, Int32) -> Int32?
 
-pub fn calc_bring_to_front(Int, Int) -> Int?
+pub fn calc_bring_to_front(Int32, Int32) -> Int32?
 
 pub fn calc_child_positions(String, Double, Double, Array[Element]) -> Array[ChildMoveResult]
 
@@ -32,9 +32,9 @@ pub fn calc_line_resize(Double, Double, Double, Double, Double, Double, HandlePo
 
 pub fn calc_rect_resize(Double, Double, Double, Double, Double, Double, HandlePosition, Double) -> RectResizeResult
 
-pub fn calc_send_backward(Int, Int) -> Int?
+pub fn calc_send_backward(Int32, Int32) -> Int32?
 
-pub fn calc_send_to_back(Int, Int) -> Int?
+pub fn calc_send_to_back(Int32, Int32) -> Int32?
 
 pub fn calc_text_bounds(String, Double, Double, Double) -> BoundingBox
 
@@ -150,7 +150,7 @@ pub fn recalculate_on_partial_move(Array[MoveTarget], Array[Element]) -> Recalcu
 
 pub fn rename_element(Array[Element], String, String) -> Array[Element]
 
-pub fn[T] reorder_array(Array[T], Int, Int) -> Array[T]
+pub fn[T] reorder_array(Array[T], Int32, Int32) -> Array[T]
 
 pub fn resize_element_with_relations(Array[Element], String, ShapeType) -> Array[Element]
 
@@ -162,7 +162,7 @@ pub fn round_element_keeping_joints(Array[Element], String) -> Array[Element]
 
 pub fn shape_name(ShapeType) -> String
 
-pub fn snap_to_grid(Double, Double, Int, Bool) -> (Double, Double)
+pub fn snap_to_grid(Double, Double, Int32, Bool) -> (Double, Double)
 
 pub fn sort_elements_for_render(Array[Element]) -> Array[Element]
 
@@ -170,7 +170,7 @@ pub fn style_to_svg_attrs(Style) -> Array[(String, String)]
 
 pub fn suggest_repairs(Array[ValidationIssue]) -> Array[RepairAction]
 
-pub fn test_count_issues_by_code(Array[ValidationIssue], String) -> Int
+pub fn test_count_issues_by_code(Array[ValidationIssue], String) -> Int32
 
 pub fn test_make_circle(String, Double, Double, Double) -> Element
 
@@ -197,6 +197,7 @@ pub fn validate_single_element(Element, Array[Element]) -> Array[ValidationIssue
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) enum Anchor {
   Center
   Top
@@ -209,71 +210,79 @@ pub(all) enum Anchor {
   BottomRight
   LineStart
   LineEnd
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ArrowType {
   NoArrow
   Arrow
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct BoundingBox {
   x : Double
   y : Double
   width : Double
   height : Double
-} derive(Eq, @debug.Debug)
+}
 pub fn BoundingBox::contains(Self, Point) -> Bool
 pub fn BoundingBox::intersects(Self, Self) -> Bool
 
+#derive(Eq, @debug.Debug)
 pub(all) struct BoxSelectState {
   start_x : Double
   start_y : Double
   current_x : Double
   current_y : Double
-} derive(Eq, @debug.Debug)
+}
 pub fn BoxSelectState::to_bbox(Self) -> BoundingBox
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ChildMoveResult {
   child_id : String
   new_x : Double
   new_y : Double
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Command {
   AddElement(Element)
-  RemoveElement(Element, Int)
+  RemoveElement(Element, Int32)
   MoveElement(String, Double, Double, Double, Double)
   ResizeElement(String, ShapeType, ShapeType)
-  ReorderElement(String, Int, Int)
+  ReorderElement(String, Int32, Int32)
   UpdateStyle(String, Style, Style)
   RenameElement(String, String)
   UpdateText(String, String, String)
   Batch(Array[Command])
   ReplaceElements(Array[Element], Array[Element])
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ConnectedLineUpdate {
   line_id : String
   new_x : Double
   new_y : Double
   new_x2 : Double
   new_y2 : Double
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Connection {
   element_id : String
   anchor : Anchor
-} derive(Eq, @debug.Debug)
+}
 
+#derive(@debug.Debug)
 pub(all) struct ConnectionGraph {
   adjacency : Map[String, Array[Edge]]
   edges : Array[Edge]
   line_to_edge : Map[String, Edge]
-} derive(@debug.Debug)
+}
 pub fn ConnectionGraph::are_directly_connected(Self, String, String) -> Bool
-pub fn ConnectionGraph::connection_distance(Self, String, String) -> Int
-pub fn ConnectionGraph::distance_map_from(Self, String) -> Map[String, Int]
-pub fn ConnectionGraph::find_all_paths(Self, String, String, Array[Element], Int) -> Array[Path]
+pub fn ConnectionGraph::connection_distance(Self, String, String) -> Int32
+pub fn ConnectionGraph::distance_map_from(Self, String) -> Map[String, Int32]
+pub fn ConnectionGraph::find_all_paths(Self, String, String, Array[Element], Int32) -> Array[Path]
 pub fn ConnectionGraph::find_shortest_path(Self, String, String, Array[Element]) -> Path?
 pub fn ConnectionGraph::get_all_components(Self) -> Array[Array[String]]
 pub fn ConnectionGraph::get_connected_component(Self, String) -> Array[String]
@@ -286,14 +295,16 @@ pub fn ConnectionGraph::is_isolated(Self, String) -> Bool
 pub fn ConnectionGraph::is_leaf(Self, String) -> Bool
 pub fn ConnectionGraph::new() -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ContextMenu {
   x : Double
   y : Double
   scene_x : Double
   scene_y : Double
   target_id : String?
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct DragState {
   element_id : String
   start_x : Double
@@ -303,16 +314,18 @@ pub(all) struct DragState {
   start_shape : ShapeType?
   start_connections : LineConnections?
   connected_start_positions : Array[(String, Double, Double)]
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Edge {
   from_id : String
   to_id : String
   line_id : String
   from_anchor : Anchor
   to_anchor : Anchor
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Element {
   id : String
   x : Double
@@ -322,7 +335,7 @@ pub(all) struct Element {
   transform : String?
   parent_id : String?
   connections : LineConnections?
-} derive(Eq, @debug.Debug)
+}
 pub fn Element::bounding_box(Self) -> BoundingBox
 pub fn Element::find_nearest_anchor(Self, Point, Double) -> (Anchor, Point, Double)?
 pub fn Element::get_all_anchors(Self) -> Array[(Anchor, Point)]
@@ -333,6 +346,7 @@ pub fn Element::new(String, Double, Double, ShapeType) -> Self
 pub fn Element::with_parent(Self, String) -> Self
 pub fn Element::with_style(Self, Style) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ElementCapability {
   can_move : Bool
   can_resize : Bool
@@ -340,28 +354,31 @@ pub(all) struct ElementCapability {
   can_delete : Bool
   can_connect : Bool
   can_add_child : Bool
-} derive(Eq, @debug.Debug)
+}
 pub fn ElementCapability::full() -> Self
 pub fn ElementCapability::move_and_delete() -> Self
 pub fn ElementCapability::move_only() -> Self
 pub fn ElementCapability::none() -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) struct EllipseResizeResult {
   cx : Double
   cy : Double
   rx : Double
   ry : Double
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct GraphStats {
-  node_count : Int
-  edge_count : Int
-  component_count : Int
-  hub_count : Int
-  leaf_count : Int
-  isolated_count : Int
-} derive(Eq, @debug.Debug)
+  node_count : Int32
+  edge_count : Int32
+  component_count : Int32
+  hub_count : Int32
+  leaf_count : Int32
+  isolated_count : Int32
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum HandlePosition {
   NW
   NE
@@ -369,7 +386,7 @@ pub(all) enum HandlePosition {
   SE
   LineStart
   LineEnd
-} derive(Eq, @debug.Debug)
+}
 
 pub(all) struct History {
   undo_stack : Array[Command]
@@ -389,88 +406,101 @@ pub(all) struct KeyBinding {
   category : String
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) struct LineConnections {
   start : Connection?
   end : Connection?
-} derive(Eq, @debug.Debug)
+}
 pub fn LineConnections::get_connected_ids(Self) -> Array[String]
 pub fn LineConnections::none() -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) struct LineCoords {
   id : String
   x : Double
   y : Double
   x2 : Double
   y2 : Double
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct LineResizeResult {
   x1 : Double
   y1 : Double
   x2 : Double
   y2 : Double
-} derive(Eq, @debug.Debug)
+}
 
 pub(all) struct MoveResult {
   elements : Array[Element]
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) struct MoveTarget {
   id : String
   new_x : Double
   new_y : Double
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct MultiDragState {
   element_ids : Array[String]
   start_positions : Array[(String, Double, Double)]
   line_endpoints : Array[(String, Double, Double)]
   mouse_start_x : Double
   mouse_start_y : Double
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct NearestConnectionResult {
   element : Element
   anchor : Anchor
   point : Point
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Path {
   nodes : Array[String]
   edges : Array[Edge]
   total_distance : Double
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Point {
   x : Double
   y : Double
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct PresetColor {
   name : String
   light : String
   dark : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct RecalculationResult {
   element_updates : Array[MoveTarget]
   line_updates : Array[LineCoords]
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct RectResizeResult {
   x : Double
   y : Double
   width : Double
   height : Double
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum RepairAction {
   RemoveConnection(String, String)
   RemoveParent(String)
   DeleteElement(String)
   RegenerateId(String, String)
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ResizeState {
   element_id : String
   handle : HandlePosition
@@ -479,7 +509,7 @@ pub(all) struct ResizeState {
   start_shape : ShapeType
   mouse_start_x : Double
   mouse_start_y : Double
-} derive(Eq, @debug.Debug)
+}
 
 pub(all) struct ShapeConfig {
   has_stroke : Bool
@@ -493,6 +523,7 @@ pub(all) struct ShapeConfig {
   anchor_types : Array[Anchor]
 }
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ShapeType {
   Rect(Double, Double, Double?, Double?)
   Circle(Double)
@@ -501,10 +532,11 @@ pub(all) enum ShapeType {
   Polyline(Array[Point])
   Path(String, Double, Double, Double, Double)
   Text(String, Double?)
-} derive(Eq, @debug.Debug)
+}
 pub fn ShapeType::config(Self) -> ShapeConfig
 pub fn ShapeType::is_valid(Self, Double, Double) -> Bool
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Style {
   fill : String?
   stroke : String?
@@ -514,9 +546,10 @@ pub(all) struct Style {
   marker_start : ArrowType?
   marker_end : ArrowType?
   font_family : String?
-} derive(Eq, @debug.Debug)
+}
 pub fn Style::default() -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) struct TextEditState {
   parent_id : String
   x : Double
@@ -524,12 +557,14 @@ pub(all) struct TextEditState {
   editing_id : String?
   initial_text : String
   font_size : Double?
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct TextResizeResult {
   font_size : Double
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Theme {
   background : String
   stroke : String
@@ -542,40 +577,45 @@ pub(all) struct Theme {
   ui_text : String
   ui_text_muted : String
   ui_accent : String
-} derive(Eq, @debug.Debug)
+}
 pub fn Theme::dark() -> Self
 pub fn Theme::light() -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ThemeMode {
   Light
   Dark
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ValidationIssue {
   level : ValidationLevel
   element_id : String?
   code : String
   message : String
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ValidationLevel {
   Error
   Warning
   Info
-} derive(Eq, @debug.Debug)
+}
 
+#derive(@debug.Debug)
 pub(all) struct ValidationResult {
   is_valid : Bool
   issues : Array[ValidationIssue]
   capabilities : Map[String, ElementCapability]
-} derive(@debug.Debug)
+}
 pub fn ValidationResult::valid() -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Viewport {
   scroll_x : Double
   scroll_y : Double
   zoom : Double
-} derive(Eq, @debug.Debug)
+}
 pub fn Viewport::default() -> Self
 pub fn Viewport::scene_to_screen(Self, Double, Double) -> Point
 pub fn Viewport::screen_to_scene(Self, Double, Double) -> Point

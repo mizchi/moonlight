@@ -54,8 +54,8 @@ pub fn generate_arrow_defs() -> String {
 /// 要素配列を標準 SVG 文字列にエクスポート
 pub fn elements_to_svg(
   elements : Array[@model.Element],
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> String {
   elements_to_svg_with_options(elements, width, height, "#ffffff")
 }
@@ -64,8 +64,8 @@ pub fn elements_to_svg(
 /// 要素配列を標準 SVG 文字列にエクスポート（オプション付き）
 pub fn elements_to_svg_with_options(
   elements : Array[@model.Element],
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   bg_color : String,
 ) -> String {
   let mut svg = "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 \{width} \{height}\" width=\"\{width}\" height=\"\{height}\">\n"

@@ -63,6 +63,6 @@ pub fn test_make_text(
 pub fn test_count_issues_by_code(
   issues : Array[ValidationIssue],
   code : String,
-) -> Int {
+) -> Int32 {
   issues.iter().filter(fn(i) { i.code == code }).count()
 }

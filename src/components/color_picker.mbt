@@ -4,7 +4,7 @@
 /// カラースウォッチ（単一の色ボタン）
 pub fn color_swatch(
   color : String,
-  size : Int,
+  size : Int32,
   is_selected : Bool,
   on_click : () -> Unit,
 ) -> @element.DomNode {
@@ -27,8 +27,8 @@ pub fn color_swatch(
 pub fn color_swatch_grid(
   colors : Array[String],
   current_color : String,
-  swatch_size : Int,
-  columns : Int,
+  swatch_size : Int32,
+  columns : Int32,
   on_select : (String) -> Unit,
 ) -> @element.DomNode {
   @element.div(

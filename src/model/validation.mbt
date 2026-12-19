@@ -7,23 +7,26 @@
 
 ///|
 /// 検証問題の重大度
+#derive(Debug, Eq)
 pub(all) enum ValidationLevel {
   Error // 致命的な問題（操作不可）
   Warning // 警告（操作可能だが注意が必要）
   Info // 情報（参考）
-} derive(Debug, Eq)
+}
 
 ///|
 /// 検証で見つかった問題
+#derive(Debug, Eq)
 pub(all) struct ValidationIssue {
   level : ValidationLevel
   element_id : String? // 問題のある要素ID（None = 全体的な問題）
   code : String // 問題コード（例: "INVALID_PARENT", "ORPHAN_CONNECTION"）
   message : String // 人間が読めるメッセージ
-} derive(Debug, Eq)
+}
 
 ///|
 /// 要素の操作権限
+#derive(Debug, Eq)
 pub(all) struct ElementCapability {
   can_move : Bool // 移動可能
   can_resize : Bool // リサイズ可能
@@ -31,7 +34,7 @@ pub(all) struct ElementCapability {
   can_delete : Bool // 削除可能
   can_connect : Bool // 接続可能（Line要素）
   can_add_child : Bool // 子要素追加可能
-} derive(Debug, Eq)
+}
 
 ///|
 /// 全操作可能
@@ -87,11 +90,12 @@ pub fn ElementCapability::none() -> ElementCapability {
 
 ///|
 /// 検証結果
+#derive(Debug)
 pub(all) struct ValidationResult {
   is_valid : Bool // 全体として有効か
   issues : Array[ValidationIssue] // 見つかった問題
   capabilities : Map[String, ElementCapability] // 要素ごとの操作権限
-} derive(Debug)
+}
 
 ///|
 /// 空の検証結果（有効）
@@ -203,7 +207,7 @@ pub fn validate_elements(elements : Array[Element]) -> ValidationResult {
   let capabilities : Map[String, ElementCapability] = Map([])
 
   // ID の収集と重複チェック
-  let id_set : Map[String, Int] = Map([]) // id -> count
+  let id_set : Map[String, Int32] = Map([]) // id -> count
   for el in elements {
     match id_set.get(el.id) {
       Some(count) => id_set[el.id] = count + 1
@@ -233,7 +237,7 @@ pub fn validate_elements(elements : Array[Element]) -> ValidationResult {
 fn validate_element(
   el : Element,
   all_elements : Array[Element],
-  id_counts : Map[String, Int],
+  id_counts : Map[String, Int32],
 ) -> Array[ValidationIssue] {
   let issues : Array[ValidationIssue] = []
 
@@ -543,7 +547,7 @@ pub fn validate_single_element(
   all_elements : Array[Element],
 ) -> Array[ValidationIssue] {
   // ID カウントを作成
-  let id_counts : Map[String, Int] = Map([])
+  let id_counts : Map[String, Int32] = Map([])
   for e in all_elements {
     match id_counts.get(e.id) {
       Some(count) => id_counts[e.id] = count + 1
@@ -643,12 +647,13 @@ pub fn can_delete_element(
 
 ///|
 /// 修復アクション
+#derive(Debug, Eq)
 pub(all) enum RepairAction {
   RemoveConnection(String, String) // (line_id, which: "start" | "end")
   RemoveParent(String) // element_id
   DeleteElement(String) // element_id
   RegenerateId(String, String) // (old_id, new_id)
-} derive(Debug, Eq)
+}
 
 ///|
 /// 問題に対する修復アクションを提案

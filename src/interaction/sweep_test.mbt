@@ -202,10 +202,10 @@ fn sweep_operations(scene : Scene) -> Array[SweepOp] {
 ///|
 /// 見つかった問題の集計
 priv struct SweepReport {
-  mut runs : Int
-  mut scenes : Int
+  mut runs : Int32
+  mut scenes : Int32
   /// 分類キー -> 件数
-  counts : Map[String, Int]
+  counts : Map[String, Int32]
   /// 分類キー -> 最初に見つかった例
   examples : Map[String, String]
 }
@@ -271,7 +271,7 @@ fn SweepReport::record(
         scene
         .describe()
         .split("\n")
-        .map(fn(s) { s.to_string() })
+        .map(fn(s) { s.to_owned() })
         .collect()
         .join("\n    ") +
         "\n  problems:\n    " +
@@ -342,8 +342,8 @@ fn sweep_scene(report : SweepReport, base : Scene) -> Unit {
 /// 図形 n 個・線 m 本の張り方をすべて試す
 fn sweep_topologies(
   report : SweepReport,
-  n_shapes : Int,
-  n_lines : Int,
+  n_shapes : Int32,
+  n_lines : Int32,
 ) -> Unit {
   for code in 0..<topology_count(n_shapes, n_lines) {
     let scene = build_topology(n_shapes, n_lines, code)

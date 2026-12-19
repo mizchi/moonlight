@@ -64,7 +64,7 @@ fn collect_elements(
   id_map : Array[(String, String)],
   inherited : String?,
 ) -> Unit {
-  let children : Array[@js.Any] = get_svg_children(parent).cast()
+  let children = get_svg_children(parent)
   for child in children {
     let tag = get_tag_name(child)
     // defs はスキップ
@@ -595,7 +595,7 @@ fn parse_path_endpoints(d : String) -> (Double, Double, Double, Double) {
   // 簡易パーサー: 数値を抽出
   let numbers = extract_path_numbers(d)
   let commands = extract_path_commands(d)
-  let num_idx : Ref[Int] = { val: 0, }
+  let num_idx : Ref[Int32] = { val: 0, }
   for cmd in commands {
     let c = cmd
     match c {

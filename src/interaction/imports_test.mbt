@@ -1,0 +1,22 @@
+///|
+using @interaction {
+  type Endpoint,
+  type Grid,
+  type Input,
+  type JointProblem,
+  type Scene,
+  type Session,
+  type ShapeKind,
+  all_shape_kinds,
+  build_topology,
+  check_joints,
+  circle,
+  ellipse,
+  endpoint_name,
+  line,
+  min_element_size,
+  parse_scenario,
+  play_scenario,
+  rect,
+  topology_count,
+}

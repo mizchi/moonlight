@@ -13,7 +13,7 @@ pub extern "js" fn parse_svg_string(svg_str : String) -> @js.Any =
 
 ///|
 /// SVG要素の子要素リストを取得
-extern "js" fn get_svg_children(svg : @js.Any) -> @js.Any =
+extern "js" fn get_svg_children(svg : @js.Any) -> FixedArray[@js.Any] =
   #| (svg) => Array.from(svg.children)
 
 ///|
@@ -50,7 +50,9 @@ fn parse_double(s : String) -> Double? {
 ///|
 /// transform が translate() だけで出来ていれば、合計を [tx, ty] で返す。
 /// rotate/scale/matrix が混ざっていれば null（座標には畳み込めない）。
-extern "js" fn sum_translates_ffi(t : String) -> @js.Any =
+extern "js" fn sum_translates_ffi(
+  t : String,
+) -> @js.Nullable[FixedArray[Double]] =
   #| (t) => {
   #|   const terms = t.match(/[a-zA-Z]+\s*\([^)]*\)/g);
   #|   if (!terms) return null;
@@ -69,11 +71,5 @@ extern "js" fn sum_translates_ffi(t : String) -> @js.Any =
 ///|
 /// transform を平行移動として読む。読めなければ None。
 fn as_translation(t : String) -> (Double, Double)? {
-  let result = sum_translates_ffi(t)
-  if @js.is_nullish(result) {
-    None
-  } else {
-    let pair : Array[Double] = result.cast()
-    Some((pair[0], pair[1]))
-  }
+  sum_translates_ffi(t).to_option().map(fn(pair) { (pair[0], pair[1]) })
 }

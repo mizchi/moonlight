@@ -1,6 +1,6 @@
 import {
   "mizchi/moonlight/model",
-  "mizchi/js/core" @js,
+  "mizchi/js_core" @js,
 }
 
 supported_targets = "js"

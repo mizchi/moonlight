@@ -40,11 +40,11 @@ pub fn stroke_style(String, Double) -> @model.Style
 
 pub fn text(String, Double, Double, String, Double, @model.Style) -> @model.Element
 
-pub fn to_moonlight_svg(Array[@model.Element], Int, Int, String) -> String
+pub fn to_moonlight_svg(Array[@model.Element], Int32, Int32, String) -> String
 
-pub fn to_svg(Array[@model.Element], Int, Int) -> String
+pub fn to_svg(Array[@model.Element], Int32, Int32) -> String
 
-pub fn to_svg_with_options(Array[@model.Element], Int, Int, String) -> String
+pub fn to_svg_with_options(Array[@model.Element], Int32, Int32, String) -> String
 
 pub fn update_by_id(Array[@model.Element], String, (@model.Element) -> @model.Element) -> Array[@model.Element]
 
@@ -64,4 +64,3 @@ pub using @model {type ShapeType}
 pub using @model {type Style}
 
 // Traits
-

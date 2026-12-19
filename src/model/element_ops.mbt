@@ -18,7 +18,7 @@ pub(all) struct MoveResult {
 pub fn propagate_line_connections_bfs(
   elements : Array[Element],
   start_ids : Array[String],
-  except_ids? : Array[String] = [],
+  except_ids~ : Array[String] = [],
 ) -> Array[Element] {
   // 座標を管理する Map（id -> (x, y, x2, y2)）
   let coords_map : Map[String, (Double, Double, Double, Double)] = Map([])
@@ -228,7 +228,7 @@ fn joint_root(
     let here = (target.id, current.anchor)
     for i in 0..<path.length() {
       if path[i] == here {
-        return EndRoots(path[i:].to_array())
+        return EndRoots(path[i:].to_owned())
       }
     }
     path.push(here)
@@ -477,10 +477,10 @@ pub fn move_selection(
   ids : Array[String],
   dx : Double,
   dy : Double,
-  snap? : (Double) -> Double = fn(v) { v },
+  snap~ : (Double) -> Double = fn(v) { v },
 ) -> Array[Element] {
   // 要素ごとの移動量（選択した要素）
-  let deltas : Map[String, (Double, Double)] = {}
+  let deltas : Map[String, (Double, Double)] = Map([])
   for e in elements {
     if ids.contains(e.id) {
       deltas[e.id] = (snap(e.x + dx) - e.x, snap(e.y + dy) - e.y)

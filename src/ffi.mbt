@@ -84,7 +84,7 @@ pub extern "js" fn get_current_time() -> Double =
 pub extern "js" fn schedule_focus_with_value_ffi(
   selector : String,
   value : String,
-) -> Int =
+) -> Int32 =
   #| (selector, value) => setTimeout(() => { const el = document.querySelector(selector); if (el) { el.value = value; el.focus(); el.select(); } }, 0)
 
 ///|
@@ -92,7 +92,7 @@ pub extern "js" fn schedule_focus_with_value_ffi(
 pub extern "js" fn schedule_textarea_focus_ffi(
   selector : String,
   value : String,
-) -> Int =
+) -> Int32 =
   #| (selector, value) => setTimeout(() => {
   #|   const el = document.querySelector(selector);
   #|   if (el) {
@@ -266,7 +266,7 @@ pub extern "js" fn is_input_focused_ffi() -> Bool =
 
 ///|
 /// ウィンドウサイズを監視
-pub extern "js" fn observe_window_resize_ffi(callback : (Int, Int) -> Unit) =
+pub extern "js" fn observe_window_resize_ffi(callback : (Int32, Int32) -> Unit) =
   #| (callback) => {
   #|   callback(window.innerWidth, window.innerHeight);
   #|   window.addEventListener('resize', () => {
@@ -276,7 +276,7 @@ pub extern "js" fn observe_window_resize_ffi(callback : (Int, Int) -> Unit) =
 
 ///|
 /// 子要素を取得
-pub extern "js" fn get_child_at_ffi(parent : @js.Any, index : Int) -> @js.Any =
+pub extern "js" fn get_child_at_ffi(parent : @js.Any, index : Int32) -> @js.Any =
   #| (parent, index) => parent.children[index] || null
 
 ///|
@@ -332,15 +332,15 @@ pub extern "js" fn copy_text_to_clipboard(
 
 ///|
 /// ms ミリ秒後に一度だけ呼ぶ
-pub extern "js" fn set_timeout_ffi(ms : Int, callback : () -> Unit) -> Unit =
+pub extern "js" fn set_timeout_ffi(ms : Int32, callback : () -> Unit) -> Unit =
   #| (ms, callback) => { setTimeout(callback, ms); }
 
 ///|
 /// SVGをPNG画像としてクリップボードにコピー
 pub extern "js" fn copy_svg_as_image(
   svg_str : String,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   on_done : () -> Unit,
   on_error : () -> Unit,
 ) =

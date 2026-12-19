@@ -6,7 +6,7 @@ import {
   "mizchi/signals" @signal,
   "mizchi/luna/dom" @element,
   "mizchi/js_browser/dom" @js_dom,
-  "mizchi/js/core" @js,
+  "mizchi/js_core" @js,
   "mizchi/moonlight/components",
   "mizchi/moonlight/lib",
   "mizchi/moonlight/render",

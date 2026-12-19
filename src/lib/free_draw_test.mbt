@@ -1,4 +1,12 @@
 ///|
+using @lib {
+  continue_free_draw,
+  delete_selection,
+  finish_free_draw,
+  start_free_draw,
+}
+
+///|
 /// フリーハンドで描いた軌跡を Path にするところを、ブラウザ無しで確かめる
 fn draw_a_stroke(state : @core.EditorState, history : @model.History) -> Unit {
   start_free_draw(state, 10.0, 10.0)

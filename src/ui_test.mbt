@@ -1,3 +1,6 @@
+///|
+using @moonlight {render_context_menu, render_floating_panel, render_text_input}
+
 // DOM テスト - ui.mbt
 
 ///|

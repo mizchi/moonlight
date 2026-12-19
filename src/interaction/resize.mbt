@@ -5,6 +5,7 @@
 
 ///|
 /// リサイズ計算の結果
+#derive(Debug, Eq)
 pub(all) struct ResizeOutcome {
   /// 更新後の対象要素
   element : @model.Element
@@ -12,7 +13,7 @@ pub(all) struct ResizeOutcome {
   child_center : @model.Point?
   /// 線の端点がスナップした接続先（線の端点ドラッグ時のみ）
   joint : PendingJoint?
-} derive(Debug, Eq)
+}
 
 ///|
 /// ハンドルをドラッグしたときの新しい形状を計算する。

@@ -6,19 +6,23 @@ test:
 
 # Run probabilistic smoke tests (vrt-style)
 smoke:
-  npx playwright test e2e/smoke.test.ts --reporter=list
+  pnpm exec playwright test e2e/smoke.test.ts --reporter=list
 
 # Run smoke tests with a specific seed for reproducibility
 smoke-seed seed="":
-  VRT_SEED={{seed}} npx playwright test e2e/smoke.test.ts --reporter=list
+  VRT_SEED={{seed}} pnpm exec playwright test e2e/smoke.test.ts --reporter=list
 
 # Run visual regression tests
 vrt:
-  npx playwright test e2e/visual-regression.test.ts --reporter=list
+  pnpm exec playwright test e2e/visual-regression.test.ts --reporter=list
+
+# Check live CSS and layout at editor and demo breakpoints
+veriss:
+  pnpm exec playwright test -c playwright.veriss.config.ts
 
 # Update VRT baselines (run after intentional visual changes)
 vrt-update:
-  UPDATE_BASELINES=true npx playwright test e2e/visual-regression.test.ts --reporter=list
+  UPDATE_BASELINES=true pnpm exec playwright test e2e/visual-regression.test.ts --reporter=list
 
 # Run unit tests
 test-unit:
@@ -42,8 +46,7 @@ build:
 
 # Build the GitHub Pages site under the repository path
 build-pages:
-  pnpm moon:build:compat
-  pnpm exec vite build --base /moonlight/
+  pnpm build --base /moonlight/
   pnpm exec rolldown -c rolldown.config.mjs
 
 # Dev server

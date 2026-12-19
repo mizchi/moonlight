@@ -2,8 +2,7 @@ import {
   "mizchi/moonlight/model",
   "mizchi/luna",
   "mizchi/luna/dom" @element,
-  "mizchi/signals",
-  "mizchi/js/core" @js,
+  "mizchi/js_core" @js,
   "mizchi/js_browser/dom",
   "moonbitlang/core/string",
 }

@@ -21,7 +21,8 @@
 ///   "joints": [{ "line": ..., "endpoint": ..., "target": ..., "anchor": ... }]
 /// }
 /// 解析に失敗した場合は { "ok": false, "error": "line N: ..." }。
-pub fn runScenario(source : String, width : Int, height : Int) -> String {
+#export_name("runScenario")
+pub fn runScenario(source : String, width : Int32, height : Int32) -> String {
   match @interaction.parse_scenario(source) {
     Err(e) => error_json(e.describe())
     Ok(scenario) =>
@@ -34,11 +35,12 @@ pub fn runScenario(source : String, width : Int, height : Int) -> String {
 ///
 /// headless から「今ある図に足す・動かす」をするための入口。読めなければ
 /// `{"ok":false,...}` を返す。
+#export_name("applyToSvg")
 pub fn applyToSvg(
   svg : String,
   source : String,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> String {
   match scene_of_svg(svg) {
     None => error_json("could not read the SVG")
@@ -54,7 +56,8 @@ pub fn applyToSvg(
 /// 既存の Moonlight SVG を読み込んで、そのシーンを説明する。
 ///
 /// AI が「今どこに何があるか」を掴むための入口。
-pub fn describeSvg(svg : String, width : Int, height : Int) -> String {
+#export_name("describeSvg")
+pub fn describeSvg(svg : String, width : Int32, height : Int32) -> String {
   match scene_of_svg(svg) {
     None => error_json("could not read the SVG")
     Some(scene) => scene_json(scene, width, height, None)
@@ -64,7 +67,7 @@ pub fn describeSvg(svg : String, width : Int, height : Int) -> String {
 ///|
 /// SVG 文字列を読み込んでシーンにする
 fn scene_of_svg(svg : String) -> @interaction.Scene? {
-  let counter : Ref[Int] = { val: 0, }
+  let counter : Ref[Int32] = { val: 0, }
   let new_id = fn() -> String {
     counter.val = counter.val + 1
     "el-\{counter.val}"
@@ -89,8 +92,8 @@ fn error_json(message : String) -> String {
 /// シーンひとつ分の JSON。`before` があれば初期 SVG も添える。
 fn scene_json(
   scene : @interaction.Scene,
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   before : @interaction.Scene?,
 ) -> String {
   let sb = StringBuilder()
@@ -115,7 +118,8 @@ fn scene_json(
 
 ///|
 /// シナリオのシーン部分だけを Moonlight SVG にする（入力は流さない）
-pub fn sceneToSvg(source : String, width : Int, height : Int) -> String {
+#export_name("sceneToSvg")
+pub fn sceneToSvg(source : String, width : Int32, height : Int32) -> String {
   match @interaction.parse_scenario(source) {
     Err(_) => ""
     Ok(scenario) => scene_svg(scenario.scene, width, height)
@@ -123,7 +127,11 @@ pub fn sceneToSvg(source : String, width : Int, height : Int) -> String {
 }
 
 ///|
-fn scene_svg(scene : @interaction.Scene, width : Int, height : Int) -> String {
+fn scene_svg(
+  scene : @interaction.Scene,
+  width : Int32,
+  height : Int32,
+) -> String {
   @render.elements_to_moonlight_svg(scene.elements, width, height, "#ffffff")
 }
 
@@ -208,9 +216,4 @@ fn json_string(s : String) -> String {
 /// 文字列配列を JSON 配列にする
 fn json_strings(values : Array[String]) -> String {
   "[\{values.map(fn(v) { json_string(v) }).join(",")}]"
-}
-
-///|
-fn main {
-  // エクスポートは moon.pkg の link 設定で行われる
 }

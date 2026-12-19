@@ -32,6 +32,7 @@ fn create_preview_internal(
   let options = @lib.EditorOptions::from_js(options_js)
   let width = options.width.unwrap_or(400)
   let height = options.height.unwrap_or(300)
+  let size = "box-sizing: border-box; width: \{width}px; max-width: 100%; aspect-ratio: \{width} / \{height};"
   let svg_str : String = svg_content.cast()
   // 状態を作成
   let state : PreviewState = {
@@ -40,7 +41,7 @@ fn create_preview_internal(
   }
   // プレビュー部分（クリック可能）
   let preview_node = div(
-    style="width: \{width}px; height: \{height}px; cursor: pointer; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; position: relative;",
+    style="\{size} cursor: pointer; border: 1px solid #ddd; border-radius: 4px; overflow: hidden; position: relative;",
     on=events().click(fn(_e) { state.modal_open.set(true) }),
     [
       div(
@@ -62,7 +63,7 @@ fn create_preview_internal(
       on=events().click(fn(_e) { state.modal_open.set(false) }),
       [
         div(
-          style="background: white; border-radius: 8px; padding: 20px; max-width: 90vw; max-height: 90vh; overflow: auto;",
+          style="box-sizing: border-box; background: white; border-radius: 8px; padding: 20px; max-width: 90vw; max-height: 90vh; overflow: auto;",
           on=events().click(fn(e) {
             // モーダル内のクリックは伝播を止める
             stop_propagation(e)
@@ -81,7 +82,7 @@ fn create_preview_internal(
             ),
             // エディタ領域（SVG を表示）
             div(
-              style="width: \{width}px; height: \{height}px; border: 1px solid #ccc; display: flex; align-items: center; justify-content: center; background: #f5f5f5;",
+              style="\{size} border: 1px solid #ccc; display: flex; align-items: center; justify-content: center; background: #f5f5f5;",
               [text("Editor Mode")],
             ),
           ],

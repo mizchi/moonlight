@@ -17,21 +17,21 @@ pub fn color_picker_dropdown(String, Array[String], (String) -> Unit, @model.The
 
 pub fn color_picker_with_input(String, String, Array[String], (String) -> Unit, @model.Theme) -> @mizchi/luna/dom.DomNode
 
-pub fn color_swatch(String, Int, Bool, () -> Unit) -> @mizchi/luna/dom.DomNode
+pub fn color_swatch(String, Int32, Bool, () -> Unit) -> @mizchi/luna/dom.DomNode
 
-pub fn color_swatch_grid(Array[String], String, Int, Int, (String) -> Unit) -> @mizchi/luna/dom.DomNode
+pub fn color_swatch_grid(Array[String], String, Int32, Int32, (String) -> Unit) -> @mizchi/luna/dom.DomNode
 
-pub fn color_swatch_style(String, Int) -> String
+pub fn color_swatch_style(String, Int32) -> String
 
-pub fn create_happy_window() -> @mizchi/js/browser/dom.Window
+pub fn create_happy_window() -> @mizchi/js_browser/dom.Window
 
 pub fn dropdown_panel_style(@model.Theme) -> String
 
-pub fn flex_column_style(Int) -> String
+pub fn flex_column_style(Int32) -> String
 
-pub fn flex_row_style(Int) -> String
+pub fn flex_row_style(Int32) -> String
 
-pub fn grid_style(Int, Int) -> String
+pub fn grid_style(Int32, Int32) -> String
 
 pub let icon_arrow : String
 
@@ -117,7 +117,7 @@ pub fn small_button_style(@model.Theme) -> String
 
 pub fn small_input_style(@model.Theme) -> String
 
-pub fn svg_icon(String, Int) -> @mizchi/luna/dom.DomNode
+pub fn svg_icon(String, Int32) -> @mizchi/luna/dom.DomNode
 
 pub fn text_field(String, String, (String) -> Unit, @model.Theme) -> @mizchi/luna/dom.DomNode
 
@@ -138,4 +138,3 @@ pub fn tree_item_style(@model.Theme, Bool) -> String
 // Type aliases
 
 // Traits
-

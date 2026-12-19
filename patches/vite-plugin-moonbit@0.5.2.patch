@@ -1,0 +1,37 @@
+diff --git a/dist/index.mjs b/dist/index.mjs
+index e561053bccb324d646732f53e6b09ddaa38ef2d8..2c7181af05a8ebfa29b785956793147893df4a90 100644
+--- a/dist/index.mjs
++++ b/dist/index.mjs
+@@ -39052,6 +39052,7 @@ function moonbitPlugin(options = {}) {
+ 		if (!trimmed.startsWith("{\"$message_type\"")) return null;
+ 		try {
+ 			const obj = JSON.parse(trimmed);
++			if (obj.$message_type === "artifact" && typeof obj.path === "string") return obj;
+ 			if (obj.$message_type !== "diagnostic" || obj.level !== "warning" && obj.level !== "error" || typeof obj.path !== "string" || typeof obj.loc !== "string" || typeof obj.message !== "string") return null;
+ 			return {
+ 				level: obj.level,
+@@ -39337,6 +39338,7 @@ function moonbitPlugin(options = {}) {
+ 		const handleStdoutLine = (line) => {
+ 			if (!line.trim()) return;
+ 			const diag = tryParseDiagnostic(line);
++			if (diag?.$message_type === "artifact") { queueChange(diag.path); return; }
+ 			if (diag) {
+ 				cycleDiagnostics.push(diag);
+ 				log(`${diag.level} ${diag.path}:${diag.loc}: ${diag.message}`);
+@@ -39347,7 +39349,7 @@ function moonbitPlugin(options = {}) {
+ 				cycleDiagnostics = [];
+ 			}
+ 			log(line);
+-			if (line.includes("Finished") || line.includes("Build completed") || line.includes("moon: ran")) {
++			if (line.startsWith("Success, waiting") || line.includes("Finished") || line.includes("Build completed") || line.includes("moon: ran")) {
+ 				clearErrorBuffer();
+ 				try {
+ 					ensureNormalizedDtsGeneration("watch");
+@@ -39376,6 +39378,7 @@ function moonbitPlugin(options = {}) {
+ 				const line = stderrBuf.slice(0, nl);
+ 				stderrBuf = stderrBuf.slice(nl + 1);
+ 				if (!line) continue;
++				if (line.startsWith("Finished. moon:")) { log(line); continue; }
+ 				if (errorBuffer.length === 0) console.log("\n\x1B[1;31m--- MoonBit Build Errors ---\x1B[0m\n");
+ 				errorBuffer.push(line);
+ 				process.stderr.write(line + "\n");

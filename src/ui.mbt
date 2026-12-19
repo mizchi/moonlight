@@ -2,7 +2,7 @@
 
 ///|
 /// サイドバー幅
-let sidebar_width : Int = 220
+let sidebar_width : Int32 = 220
 
 ///|
 /// メニューボタンのスタイル
@@ -39,7 +39,7 @@ fn panel_inset(state : @core.EditorState) -> Double {
 pub fn render_sidebar(
   state : @core.EditorState,
   history : @model.History,
-  _canvas_height : Int,
+  _canvas_height : Int32,
 ) -> @element.DomNode {
   render_floating_panel(state, history)
 }
@@ -482,6 +482,7 @@ pub fn render_style_editor(
 ) -> @element.DomNode {
   let theme = state.get_theme()
   let section_style = "margin-bottom: 8px;"
+  let color_row_style = "display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px;"
   let label_style = "font-size: 11px; color: \{theme.ui_text_muted}; min-width: 40px;"
   @element.fragment([
     // Stroke セクション（ShapeConfig.has_stroke で制御）
@@ -494,7 +495,7 @@ pub fn render_style_editor(
       },
       fn() {
         div(style=section_style, [
-          div(style="display: flex; align-items: center; gap: 8px;", [
+          div(style=color_row_style, [
             @element.span(style=label_style, [text("Stroke")]),
             render_color_editor(state, history, element_id, false, close_menu),
           ]),
@@ -511,7 +512,7 @@ pub fn render_style_editor(
       },
       fn() {
         div(style=section_style, [
-          div(style="display: flex; align-items: center; gap: 8px;", [
+          div(style=color_row_style, [
             @element.span(style=label_style, [text("Fill")]),
             render_color_editor(state, history, element_id, true, close_menu),
           ]),
@@ -567,7 +568,7 @@ fn render_color_editor(
   let base_colors = [
     "#000000", "#ffffff", "#ff0000", "#00ff00", "#0000ff", "#ffff00",
   ]
-  div(style="display: flex; align-items: center; gap: 3px;", [
+  div(style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px;", [
     // 透明ボタン（is_fill の場合のみ）
     if is_fill {
       render_color_button(state, history, element_id, is_fill, "transparent")
@@ -649,11 +650,11 @@ fn render_color_button(
             "1px solid #ccc"
           }
           let bg = if color == "transparent" {
-            "linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%); background-size: 6px 6px; background-position: 0 0, 0 3px, 3px -3px, -3px 0px"
+            "background-image: linear-gradient(45deg, #ccc 25%, transparent 25%), linear-gradient(-45deg, #ccc 25%, transparent 25%), linear-gradient(45deg, transparent 75%, #ccc 75%), linear-gradient(-45deg, transparent 75%, #ccc 75%); background-color: transparent; background-size: 6px 6px; background-position: 0 0, 0 3px, 3px -3px, -3px 0px"
           } else {
-            color
+            "background-color: \{color}"
           }
-          "width: 22px; height: 22px; padding: 0; border: \{border}; border-radius: 3px; cursor: pointer; background: \{bg};"
+          "width: 22px; height: 22px; padding: 0; border: \{border}; border-radius: 3px; cursor: pointer; \{bg};"
         }),
       ),
       ("title", @element.Static(color)),
@@ -1569,7 +1570,7 @@ fn render_insert_menu(
 
 ///|
 /// 知らせを出しておく時間（ミリ秒）
-let notice_duration_ms : Int = 2200
+let notice_duration_ms : Int32 = 2200
 
 ///|
 /// モーダル（render_editor_modal）を開いているときの知らせの下端。

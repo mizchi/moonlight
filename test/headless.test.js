@@ -81,6 +81,17 @@ test('a drawing can be read back and carried on', async () => {
   assert.deepEqual(scene.violations(), []);
 });
 
+test('import adds group and shape translations to the original coordinates', async () => {
+  const scene = await loadSvg(`
+    <svg xmlns="http://www.w3.org/2000/svg">
+      <g transform="translate(20,-5)">
+        <rect x="10" y="12" width="50" height="30" transform="translate(3,8)"/>
+      </g>
+    </svg>
+  `);
+  assert.deepEqual(scene.elements().map(({ x, y }) => [x, y]), [[33, 15]]);
+});
+
 test('reading something that is not a drawing says so', async () => {
   await assert.rejects(() => describeSvg('this is not an svg at all <<<'), /could not read/);
 });

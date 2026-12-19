@@ -45,7 +45,7 @@ pub fn[E] get_tag(node : @luna.Node[E, String]) -> String? {
 
 ///|
 /// VNode の子要素数を取得
-pub fn[E] child_count(node : @luna.Node[E, String]) -> Int {
+pub fn[E] child_count(node : @luna.Node[E, String]) -> Int32 {
   match node {
     @core.Element(elem) => elem.children.length()
     @core.Fragment(children) => children.length()

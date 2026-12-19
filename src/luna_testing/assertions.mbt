@@ -154,7 +154,7 @@ pub fn[E] assert_text_not_contains(
 /// 子要素数を検証
 pub fn[E] assert_child_count(
   node : @luna.Node[E, String],
-  expected : Int,
+  expected : Int32,
 ) -> Unit {
   let actual = child_count(node)
   if actual != expected {
@@ -186,7 +186,7 @@ pub fn[E] assert_no_element(node : @luna.Node[E, String], tag : String) -> Unit 
 pub fn[E] assert_element_count(
   node : @luna.Node[E, String],
   tag : String,
-  expected : Int,
+  expected : Int32,
 ) -> Unit {
   let actual = find_all_by_tag(node, tag).length()
   if actual != expected {
@@ -226,7 +226,7 @@ pub fn[E] assert_show_hidden(node : @luna.Node[E, String]) -> Unit {
 /// Forのレンダリング結果の要素数を検証
 pub fn[E] assert_for_count(
   node : @luna.Node[E, String],
-  expected : Int,
+  expected : Int32,
 ) -> Unit {
   match node {
     @core.For(render~) => {

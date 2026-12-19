@@ -104,11 +104,12 @@ pub fn label(
 
 ///|
 /// 図形の種類（組み合わせテストの軸）
+#derive(Debug, Eq)
 pub(all) enum ShapeKind {
   RectKind
   CircleKind
   EllipseKind
-} derive(Debug, Eq)
+}
 
 ///|
 /// 種類の名前

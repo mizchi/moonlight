@@ -8,7 +8,8 @@ import { fileURLToPath } from 'node:url';
 const __filename = fileURLToPath(import.meta.url);
 const __dirname = dirname(__filename);
 
-const BASELINE_DIR = join(__dirname, 'snapshots', 'baselines');
+// macOS has different font metrics from the original Linux screenshots.
+const BASELINE_DIR = join(__dirname, 'snapshots', 'baselines', process.platform === 'darwin' ? 'darwin' : '');
 const CURRENT_DIR = join(__dirname, 'snapshots', 'current');
 const DIFF_DIR = join(__dirname, 'snapshots', 'diff');
 const THRESHOLD = 0.1;

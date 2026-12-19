@@ -7,13 +7,8 @@ import {
 
 supported_targets = "js"
 
-pkgtype(kind: "executable")
+pkgtype(kind: "foreign_library")
 
 options(
-  link: {
-    "js": {
-      "exports": [ "runScenario", "sceneToSvg", "applyToSvg", "describeSvg" ],
-      "format": "esm",
-    },
-  },
+  link: { "js": { "format": "esm" } },
 )

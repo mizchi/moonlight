@@ -76,7 +76,7 @@ pub fn dropdown_panel_style(theme : @model.Theme) -> String {
 
 ///|
 /// カラースウォッチスタイル
-pub fn color_swatch_style(color : String, size : Int) -> String {
+pub fn color_swatch_style(color : String, size : Int32) -> String {
   let size_str = size.to_string()
   let bg = if color == "transparent" {
     "linear-gradient(45deg, #ccc 25%, transparent 25%, transparent 75%, #ccc 75%), linear-gradient(45deg, #ccc 25%, transparent 25%, transparent 75%, #ccc 75%); background-size: 8px 8px; background-position: 0 0, 4px 4px"
@@ -96,18 +96,18 @@ pub fn tree_item_style(theme : @model.Theme, is_selected : Bool) -> String {
 
 ///|
 /// グリッドレイアウトスタイル
-pub fn grid_style(columns : Int, gap : Int) -> String {
+pub fn grid_style(columns : Int32, gap : Int32) -> String {
   "display: grid; grid-template-columns: repeat(\{columns}, 1fr); gap: \{gap}px;"
 }
 
 ///|
 /// フレックス行スタイル
-pub fn flex_row_style(gap : Int) -> String {
+pub fn flex_row_style(gap : Int32) -> String {
   "display: flex; align-items: center; gap: \{gap}px;"
 }
 
 ///|
 /// フレックス列スタイル
-pub fn flex_column_style(gap : Int) -> String {
+pub fn flex_column_style(gap : Int32) -> String {
   "display: flex; flex-direction: column; gap: \{gap}px;"
 }

@@ -2,9 +2,8 @@ import {
   "mizchi/moonlight/lib",
   "mizchi/luna",
   "mizchi/luna/dom" @element,
-  "mizchi/signals",
   "mizchi/js_browser/dom" @js_dom,
-  "mizchi/js/core" @js,
+  "mizchi/js_core" @js,
 }
 
 supported_targets = "js"

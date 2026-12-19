@@ -1,3 +1,6 @@
+///|
+using @render {elements_to_moonlight_svg, elements_to_svg}
+
 // エディタの Export（Moonlight 形式）と viewer / static-editor の描画
 // （標準 SVG 形式）は、同じ直列化実装を共有していなければならない。
 //
@@ -12,7 +15,7 @@
 ///|
 fn elem(
   shape : @model.ShapeType,
-  style? : @model.Style = @model.Style::default(),
+  style~ : @model.Style = @model.Style::default(),
   transform? : String,
 ) -> Array[@model.Element] {
   [

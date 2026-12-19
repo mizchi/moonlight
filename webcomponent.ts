@@ -3,8 +3,10 @@
 // Import MoonBit webcomponent module
 import 'mbt:mizchi/moonlight/webcomponent';
 
-// Wait for custom element to be defined
-customElements.whenDefined('moonlight-editor').then(() => {
+customElements.whenDefined('moonlight-editor').then((Editor) => {
+  // Let Vite resolve the lazy chunk in both the dev server and the built demo.
+  Object.assign(Editor, { loadEditor: () => import('mbt:mizchi/moonlight/api') });
+
   const output = document.getElementById('output');
   if (output) {
     output.textContent = 'WebComponent registered successfully!';

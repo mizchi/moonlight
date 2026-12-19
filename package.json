@@ -3,6 +3,7 @@
   "version": "0.1.0",
   "description": "Lightweight SVG editor like Excalidraw",
   "type": "module",
+  "packageManager": "pnpm@12.30.1",
   "exports": {
     ".": {
       "import": "./js/api.js",
@@ -20,44 +21,47 @@
     "_build/js/release/build/entries/model-js"
   ],
   "scripts": {
-    "dev": "vite",
-    "build": "vite build",
+    "dev": "pnpm moon:build:compat && vite",
+    "build": "pnpm moon:build:compat && vite build",
     "typecheck": "tsc --noEmit -p tsconfig.json",
-    "moon:build:compat": "moon build --target js --release && (test -e _build || ln -s target _build) && (test -e target || ln -s _build target)",
+    "moon:build:compat": "moon build --target js --release",
     "build:component": "pnpm moon:build:compat && rolldown -c rolldown.config.mjs",
-    "build:all": "pnpm moon:build:compat && vite build && rolldown -c rolldown.config.mjs",
+    "build:all": "pnpm build && rolldown -c rolldown.config.mjs",
     "deploy": "pnpm build:all && wrangler deploy",
     "worker:dev": "pnpm build:all && wrangler dev",
     "example": "npx serve examples -p 3000",
     "test": "playwright test",
     "test:e2e": "playwright test",
-    "test:unit": "./scripts/moon-test.sh",
-    "test:mbt": "./scripts/moon-test.sh",
+    "test:unit": "moon test --target js",
+    "test:mbt": "moon test --target js",
     "test:visual-model": "playwright test e2e/visual-model.test.ts",
     "eval:ai-draw": "playwright test -c playwright.eval.config.ts",
     "eval:ai-draw:oracle": "AI_DRAW_DRIVER=oracle playwright test -c playwright.eval.config.ts",
     "vlm:integrity": "vlmkit check integrity http://localhost:5173/ --no-ledger",
     "vlm:snapshot": "vlmkit snapshot http://localhost:5173/ --output .vlmkit/snapshots",
-    "test:headless": "node --test test/headless.test.js"
+    "test:headless": "pnpm moon:build:compat && node --test test/headless.test.js"
   },
   "devDependencies": {
-    "@mizchi/vlmkit": "^0.22.0",
-    "@playwright/test": "^1.63.0",
-    "@types/node": "^26.5.1",
+    "@mizchi/vlmkit": "^0.30.0",
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^26.6.12",
     "@types/pngjs": "^6.0.5",
-    "pixelmatch": "^7.2.0",
-    "playwright": "^1.63.0",
+    "pixelmatch": "^8.0.0",
+    "playwright": "^1.66.1",
     "pngjs": "^7.0.0",
-    "puppeteer": "^25.11.0",
-    "rolldown": "^1.2.8",
-    "vite": "^8.3.0",
-    "vite-plugin-moonbit": "^0.5.1",
-    "wrangler": "^4.131.2"
+    "puppeteer": "^26.3.0",
+    "rolldown": "^1.5.1",
+    "typescript": "^7.1.2",
+    "veriss": "0.2.0",
+    "veriss-playwright": "github:mizchi/veriss#df5b7697468f55f661248c87ad2e39982e9c274b&path:packages/playwright-adapter",
+    "vite": "^8.4.4",
+    "vite-plugin-moonbit": "^0.5.2",
+    "wrangler": "^4.176.0"
   },
   "bin": {
     "moonlight": "./bin/moonlight.js"
   },
   "optionalDependencies": {
-    "happy-dom": "^20.14.5"
+    "happy-dom": "^21.0.4"
   }
 }

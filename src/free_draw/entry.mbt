@@ -12,7 +12,7 @@ priv struct State {
   // Drag state
   mut dragging : DragState?
   // Hover state
-  mut hovered_path : Int?
+  mut hovered_path : Int32?
   // Options
   mut resample_dist : Double
   mut epsilon : Double
@@ -35,15 +35,15 @@ priv enum DragState {
 ///|
 /// ポイントドラッグ対象
 priv struct DragTarget {
-  path_idx : Int
-  seg_idx : Int
+  path_idx : Int32
+  seg_idx : Int32
   point_type : PointType
 }
 
 ///|
 /// パス全体ドラッグ
 priv struct PathDrag {
-  path_idx : Int
+  path_idx : Int32
   start_x : Double
   start_y : Double
 }
@@ -142,11 +142,11 @@ extern "js" fn is_null(v : @js.Any) -> Bool =
   #| (v) => v === null
 
 ///|
-extern "js" fn get_int_field(obj : @js.Any, field : String) -> Int =
+extern "js" fn get_int_field(obj : @js.Any, field : String) -> Int32 =
   #| (obj, field) => obj[field]
 
 ///|
-extern "js" fn get_path_at_point(e : @js.Any) -> Int =
+extern "js" fn get_path_at_point(e : @js.Any) -> Int32 =
   #| (e) => {
   #|   const el = e.target;
   #|   if (!el.classList) return -1;
@@ -331,7 +331,7 @@ fn on_pointer_move(e : @js.Any) -> Unit {
 
   // Handle hover detection
   let path_idx = get_path_at_point(e)
-  let new_hovered : Int? = if path_idx >= 0 { Some(path_idx) } else { None }
+  let new_hovered : Int32? = if path_idx >= 0 { Some(path_idx) } else { None }
   if new_hovered != state.hovered_path {
     state.hovered_path = new_hovered
     render()
@@ -387,7 +387,7 @@ fn update_point(target : DragTarget, x : Double, y : Double) -> Unit {
 }
 
 ///|
-fn move_path(path_idx : Int, dx : Double, dy : Double) -> Unit {
+fn move_path(path_idx : Int32, dx : Double, dy : Double) -> Unit {
   if path_idx >= state.paths.length() {
     return
   }

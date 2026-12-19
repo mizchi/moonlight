@@ -83,7 +83,7 @@ pub fn Scene::describe(self : Scene) -> String {
 pub fn Scene::visual_claims(self : Scene) -> Array[String] {
   let claims : Array[String] = []
   // 図形の数と種類は数えれば確かめられる
-  let counts : Map[String, Int] = Map([])
+  let counts : Map[String, Int32] = Map([])
   for el in self.elements {
     let name = @model.shape_name(el.shape)
     counts[name] = counts.get(name).unwrap_or(0) + 1

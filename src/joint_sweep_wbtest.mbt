@@ -333,7 +333,7 @@ fn app_operations(scene : @interaction.Scene) -> Array[AppOp] {
   for subset in app_subsets(ids) {
     let names = subset.join(",")
     let reversed = subset.copy()
-    reversed.rev_inplace()
+    reversed.rev_in_place()
     if subset.length() >= 2 {
       for order in [subset, reversed] {
         let order_name = order.join(",")
@@ -364,7 +364,7 @@ fn app_operations(scene : @interaction.Scene) -> Array[AppOp] {
       run: fn(state, history) {
         state.selected_ids.set(subset)
         @lib.copy_selection(state)
-        let counter : Ref[Int] = { val: 0, }
+        let counter : Ref[Int32] = { val: 0, }
         @lib.paste_clipboard(state, history, fn() {
           counter.val = counter.val + 1
           "p\{counter.val}"
@@ -378,7 +378,7 @@ fn app_operations(scene : @interaction.Scene) -> Array[AppOp] {
       label: "select [\{names}], duplicate",
       run: fn(state, history) {
         state.selected_ids.set(subset)
-        let counter : Ref[Int] = { val: 0, }
+        let counter : Ref[Int32] = { val: 0, }
         @lib.duplicate_selection(state, history, fn() {
           counter.val = counter.val + 1
           "d\{counter.val}"
@@ -487,9 +487,9 @@ fn app_scene_diff(
 
 ///|
 priv struct AppReport {
-  mut runs : Int
-  mut scenes : Int
-  counts : Map[String, Int]
+  mut runs : Int32
+  mut scenes : Int32
+  counts : Map[String, Int32]
   examples : Map[String, String]
 }
 
@@ -512,7 +512,7 @@ fn AppReport::add(
       scene
       .describe()
       .split("\n")
-      .map(fn(s) { s.to_string() })
+      .map(fn(s) { s.to_owned() })
       .collect()
       .join("\n    ") +
       "\n  problems:\n    " +
@@ -637,7 +637,6 @@ fn app_sweep_scene(report : AppReport, base : @interaction.Scene) -> Unit {
           @interaction.Broken(v) =>
             !(v.fault is @interaction.MissingTarget &&
             gone_ids.contains(v.joint.target_id))
-          _ => true
         }
       })
       if problems.length() > 0 {
@@ -736,8 +735,8 @@ fn app_sweep_single_joints(report : AppReport) -> Unit {
 /// 図形 n 個・線 m 本の張り方すべて
 fn app_sweep_topologies(
   report : AppReport,
-  n_shapes : Int,
-  n_lines : Int,
+  n_shapes : Int32,
+  n_lines : Int32,
 ) -> Unit {
   for code in 0..<@interaction.topology_count(n_shapes, n_lines) {
     let scene = @interaction.build_topology(n_shapes, n_lines, code)
@@ -792,7 +791,7 @@ fn app_jointed_state() -> @core.EditorState {
 }
 
 ///|
-fn app_assert_jointed(state : @core.EditorState, joints : Int) -> Unit raise {
+fn app_assert_jointed(state : @core.EditorState, joints : Int32) -> Unit raise {
   let scene = @interaction.Scene::of(state.elements.get())
   let violations = scene.joint_violations()
   if violations.length() > 0 {
@@ -846,7 +845,7 @@ test "shift+arrow on a jointed endpoint releases that joint" {
 test "a pasted or duplicated line is not bound to the original shape" {
   let state = app_jointed_state()
   let history = @model.History::new()
-  let counter : Ref[Int] = { val: 0, }
+  let counter : Ref[Int32] = { val: 0, }
   let new_id = fn() {
     counter.val = counter.val + 1
     "n\{counter.val}"

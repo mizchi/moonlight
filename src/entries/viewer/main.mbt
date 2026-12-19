@@ -166,8 +166,8 @@ pub fn line_style(stroke : String, stroke_width : Double) -> @model.Style {
 /// 要素配列を標準 SVG 文字列に変換
 pub fn to_svg(
   elements : Array[@model.Element],
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> String {
   @render.elements_to_svg(elements, width, height)
 }
@@ -176,8 +176,8 @@ pub fn to_svg(
 /// 要素配列を SVG 文字列に変換（オプション付き）
 pub fn to_svg_with_options(
   elements : Array[@model.Element],
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   bg_color : String,
 ) -> String {
   @render.elements_to_svg_with_options(elements, width, height, bg_color)
@@ -187,8 +187,8 @@ pub fn to_svg_with_options(
 /// 要素配列を Moonlight SVG 文字列に変換（再編集可能）
 pub fn to_moonlight_svg(
   elements : Array[@model.Element],
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   bg_color : String,
 ) -> String {
   @render.elements_to_moonlight_svg(elements, width, height, bg_color)

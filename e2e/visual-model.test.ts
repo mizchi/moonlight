@@ -1,4 +1,5 @@
 import { test, expect, type Page } from '@playwright/test';
+import type { EditorHandle } from '../js/api.js';
 import { nlAssert, NlAssertError } from '@mizchi/vlmkit/playwright';
 import {
   createReviewer,
@@ -52,14 +53,7 @@ type ModelResult = {
 declare global {
   interface Window {
     harness: {
-      editor: {
-        importSvg(svg: string): void;
-        exportSvg(): string;
-        getElements(): Array<{ id: string; x: number; y: number }>;
-        getSelectedIds(): string[];
-        select(id: string): void;
-        deselect(): void;
-      };
+      editor: EditorHandle;
       model(scenario: string, width?: number, height?: number): ModelResult;
       load(scenario: string): { svg: string; ids: Record<string, string> };
       mapId(id: string): string;
@@ -466,6 +460,28 @@ test.describe('Visual model — semantic prediction vs. real interaction', () =>
     expect(lineTag![0], 'the end still attached to the rectangle stays').toContain(
       'data-connection-start',
     );
+  });
+
+  test('the selection can be read and passed back to deleteElements', async ({ page }) => {
+    const ids = await loadScene(page, BRIDGE);
+    const result = await page.evaluate(({ r1, l1 }) => {
+      const { editor } = window.harness;
+      editor.select([r1, l1]);
+      const selection = editor.getSelectedIds();
+      editor.deleteElements(selection);
+      return {
+        selection,
+        remaining: editor.getElements().map((el) => el.id),
+        selected: editor.getSelectedIds(),
+        deleted: editor.getElementById(r1),
+      };
+    }, ids);
+    expect(result).toEqual({
+      selection: [ids.r1, ids.l1],
+      remaining: [ids.c1],
+      selected: [],
+      deleted: null,
+    });
   });
 
   test('the editor round-trips the scene the model describes', async ({ page }) => {

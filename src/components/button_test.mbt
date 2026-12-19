@@ -1,3 +1,14 @@
+///|
+using @components {
+  create_happy_window,
+  icon_circle,
+  icon_rect,
+  icon_undo,
+  svg_icon,
+  toolbar_button,
+  toolbar_separator,
+}
+
 // DOM テスト - button.mbt
 
 ///|

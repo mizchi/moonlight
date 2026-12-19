@@ -2,41 +2,43 @@
 package "mizchi/moonlight"
 
 import {
+  "mizchi/js_core",
   "mizchi/luna/dom",
+  "mizchi/moonlight/core",
   "mizchi/moonlight/import",
   "mizchi/moonlight/model",
 }
 
 // Values
-pub fn add_keyboard_listener((@mizchi/js/core.Any) -> Unit) -> Unit
+pub fn add_keyboard_listener((@js_core.Any) -> Unit) -> Unit
 
-pub fn add_keydown_listener((@mizchi/js/core.Any) -> Unit) -> Unit
+pub fn add_keydown_listener((@js_core.Any) -> Unit) -> Unit
 
-pub fn add_keyup_listener((@mizchi/js/core.Any) -> Unit) -> Unit
+pub fn add_keyup_listener((@js_core.Any) -> Unit) -> Unit
 
-pub fn add_sample_shapes(@mizchi/moonlight/core.EditorState, () -> String) -> Unit
+pub fn add_sample_shapes(@core.EditorState, () -> String) -> Unit
 
 pub fn app_main() -> Unit
 
-pub fn clear_children_ffi(@mizchi/js/core.Any) -> Unit
+pub fn clear_children_ffi(@js_core.Any) -> Unit
 
-pub fn copy_svg_as_image(String, Int, Int, () -> Unit, () -> Unit) -> Unit
+pub fn copy_svg_as_image(String, Int32, Int32, () -> Unit, () -> Unit) -> Unit
 
 pub fn copy_text_to_clipboard(String, () -> Unit, () -> Unit) -> Unit
 
-pub fn create_arrow_defs() -> @mizchi/js/core.Any
+pub fn create_arrow_defs() -> @js_core.Any
 
 pub fn create_arrow_defs_node() -> @dom.DomNode
 
-pub fn create_doc_shadow_filter(Bool) -> @mizchi/js/core.Any
+pub fn create_doc_shadow_filter(Bool) -> @js_core.Any
 
 pub fn create_doc_shadow_filter_node(Bool) -> @dom.DomNode
 
-pub fn create_embedded_app(@mizchi/js/core.Any) -> @dom.DomNode
+pub fn create_embedded_app(@js_core.Any) -> @dom.DomNode
 
-pub fn create_js_editor(@mizchi/js/core.Any, EmbedOptions) -> @mizchi/js/core.Any
+pub fn create_js_editor(@js_core.Any, EmbedOptions) -> @js_core.Any
 
-pub fn create_textarea_ffi(String, String, (String) -> Unit, (String) -> Unit, (String) -> Unit) -> @mizchi/js/core.Any
+pub fn create_textarea_ffi(String, String, (String) -> Unit, (String) -> Unit, (String) -> Unit) -> @js_core.Any
 
 pub fn debug_log(String) -> Unit
 
@@ -46,15 +48,15 @@ pub fn element_id_of_key(String) -> String
 
 pub fn element_key(@model.Element) -> String
 
-pub fn get_child_at_ffi(@mizchi/js/core.Any, Int) -> @mizchi/js/core.Any
+pub fn get_child_at_ffi(@js_core.Any, Int32) -> @js_core.Any
 
-pub fn get_closest_data_id_ffi(@mizchi/js/core.Any) -> @mizchi/js/core.Any
+pub fn get_closest_data_id_ffi(@js_core.Any) -> @js_core.Any
 
 pub fn get_connected_points(Array[@model.Element], @model.Element) -> Array[@model.Point]
 
 pub fn get_current_time() -> Double
 
-pub fn get_event_target_value(@mizchi/js/core.Any) -> String
+pub fn get_event_target_value(@js_core.Any) -> String
 
 pub fn get_url_search_ffi() -> String
 
@@ -64,7 +66,7 @@ pub fn import_svg_elements(String, () -> String) -> Array[@model.Element]
 
 pub fn import_svg_validated(String, () -> String) -> @import.ImportResult
 
-pub fn insert_before_ffi(@mizchi/js/core.Any, @mizchi/js/core.Any, @mizchi/js/core.Any) -> Unit
+pub fn insert_before_ffi(@js_core.Any, @js_core.Any, @js_core.Any) -> Unit
 
 pub fn is_composing_ffi() -> Bool
 
@@ -72,9 +74,9 @@ pub fn is_input_focused_ffi() -> Bool
 
 pub fn load_from_indexeddb(String, String, String, (String) -> Unit, () -> Unit, () -> Unit) -> Unit
 
-pub fn observe_resize_ffi(@mizchi/js/core.Any, (Double, Double) -> Unit) -> Unit
+pub fn observe_resize_ffi(@js_core.Any, (Double, Double) -> Unit) -> Unit
 
-pub fn observe_window_resize_ffi((Int, Int) -> Unit) -> Unit
+pub fn observe_window_resize_ffi((Int32, Int32) -> Unit) -> Unit
 
 pub fn open_file_dialog(String, (String) -> Unit) -> Unit
 
@@ -82,117 +84,117 @@ pub fn parse_double(String) -> Double?
 
 pub fn read_clipboard_text((String) -> Unit, () -> Unit) -> Unit
 
-pub fn remove_child_safe_ffi(@mizchi/js/core.Any, @mizchi/js/core.Any) -> Unit
+pub fn remove_child_safe_ffi(@js_core.Any, @js_core.Any) -> Unit
 
-pub fn remove_element_ffi(@mizchi/js/core.Any) -> Unit
+pub fn remove_element_ffi(@js_core.Any) -> Unit
 
-pub fn render_all_anchor_points(Array[@model.Element], String) -> Array[@mizchi/js/core.Any]
+pub fn render_all_anchor_points(Array[@model.Element], String) -> Array[@js_core.Any]
 
-pub fn render_all_anchors_vnode(@mizchi/moonlight/core.EditorState) -> @dom.DomNode
+pub fn render_all_anchors_vnode(@core.EditorState) -> @dom.DomNode
 
-pub fn render_box_select_vnode(@mizchi/moonlight/core.EditorState) -> @dom.DomNode
+pub fn render_box_select_vnode(@core.EditorState) -> @dom.DomNode
 
-pub fn render_canvas_background(Double, Double, @model.Viewport, Int, Int, Bool) -> Array[@mizchi/js/core.Any]
+pub fn render_canvas_background(Double, Double, @model.Viewport, Int32, Int32, Bool) -> Array[@js_core.Any]
 
-pub fn render_canvas_background_vnode(@mizchi/moonlight/core.EditorState) -> @dom.DomNode
+pub fn render_canvas_background_vnode(@core.EditorState) -> @dom.DomNode
 
-pub fn render_connected_anchor_highlights(Array[@model.Element], @model.Element) -> Array[@mizchi/js/core.Any]
+pub fn render_connected_anchor_highlights(Array[@model.Element], @model.Element) -> Array[@js_core.Any]
 
-pub fn render_connected_point(@model.Point) -> @mizchi/js/core.Any
+pub fn render_connected_point(@model.Point) -> @js_core.Any
 
-pub fn render_connection_highlight(@model.Point) -> @mizchi/js/core.Any
+pub fn render_connection_highlight(@model.Point) -> @js_core.Any
 
 pub fn render_connection_highlight_node(@model.Point) -> @dom.DomNode
 
-pub fn render_connection_highlight_vnode(@mizchi/moonlight/core.EditorState) -> @dom.DomNode
+pub fn render_connection_highlight_vnode(@core.EditorState) -> @dom.DomNode
 
-pub fn render_context_menu(@mizchi/moonlight/core.EditorState, @model.History, () -> String) -> @dom.DomNode
+pub fn render_context_menu(@core.EditorState, @model.History, () -> String) -> @dom.DomNode
 
-pub fn render_delete_button(@mizchi/moonlight/core.EditorState, @model.History, String, () -> Unit) -> @dom.DomNode
+pub fn render_delete_button(@core.EditorState, @model.History, String, () -> Unit) -> @dom.DomNode
 
-pub fn render_editor_modal(@mizchi/moonlight/core.EditorState, @model.History, () -> String) -> @dom.DomNode
+pub fn render_editor_modal(@core.EditorState, @model.History, () -> String) -> @dom.DomNode
 
-pub fn render_element(@model.Element, Bool, parent? : @model.Element?) -> @mizchi/js/core.Any
+pub fn render_element(@model.Element, Bool, parent? : @model.Element?) -> @js_core.Any
 
-pub fn render_element_anchors(@model.Element) -> Array[@mizchi/js/core.Any]
+pub fn render_element_anchors(@model.Element) -> Array[@js_core.Any]
 
 pub fn render_element_anchors_nodes(@model.Element) -> Array[@dom.DomNode]
 
 pub fn render_element_node(@model.Element, Bool, parent? : @model.Element?) -> @dom.DomNode
 
-pub fn render_element_vnode(@mizchi/moonlight/core.EditorState, String) -> @dom.DomNode
+pub fn render_element_vnode(@core.EditorState, String) -> @dom.DomNode
 
-pub fn render_floating_panel(@mizchi/moonlight/core.EditorState, @model.History) -> @dom.DomNode
+pub fn render_floating_panel(@core.EditorState, @model.History) -> @dom.DomNode
 
-pub fn render_grid(Int, Int, Int, @model.Viewport) -> Array[@mizchi/js/core.Any]
+pub fn render_grid(Int32, Int32, Int32, @model.Viewport) -> Array[@js_core.Any]
 
-pub fn render_grid_nodes(Int, Int, Int, @model.Viewport) -> Array[@dom.DomNode]
+pub fn render_grid_nodes(Int32, Int32, Int32, @model.Viewport) -> Array[@dom.DomNode]
 
-pub fn render_grid_vnode(@mizchi/moonlight/core.EditorState) -> @dom.DomNode
+pub fn render_grid_vnode(@core.EditorState) -> @dom.DomNode
 
-pub fn render_inline_panel(@mizchi/moonlight/core.EditorState, @model.History) -> @dom.DomNode
+pub fn render_inline_panel(@core.EditorState, @model.History) -> @dom.DomNode
 
-pub fn render_layer_operations(@mizchi/moonlight/core.EditorState, @model.History, String, () -> Unit) -> @dom.DomNode
+pub fn render_layer_operations(@core.EditorState, @model.History, String, () -> Unit) -> @dom.DomNode
 
-pub fn render_notice(@mizchi/moonlight/core.EditorState) -> @dom.DomNode
+pub fn render_notice(@core.EditorState) -> @dom.DomNode
 
-pub fn render_resize_handles(@model.Element) -> Array[@mizchi/js/core.Any]
+pub fn render_resize_handles(@model.Element) -> Array[@js_core.Any]
 
 pub fn render_resize_handles_nodes(@model.Element) -> Array[@dom.DomNode]
 
-pub fn render_selection_box(@model.BoxSelectState) -> @mizchi/js/core.Any
+pub fn render_selection_box(@model.BoxSelectState) -> @js_core.Any
 
 pub fn render_selection_box_node(@model.BoxSelectState) -> @dom.DomNode
 
-pub fn render_selection_overlay(@mizchi/moonlight/core.EditorState) -> @dom.DomNode
+pub fn render_selection_overlay(@core.EditorState) -> @dom.DomNode
 
-pub fn render_sidebar(@mizchi/moonlight/core.EditorState, @model.History, Int) -> @dom.DomNode
+pub fn render_sidebar(@core.EditorState, @model.History, Int32) -> @dom.DomNode
 
-pub fn render_style_editor(@mizchi/moonlight/core.EditorState, @model.History, String, () -> Unit) -> @dom.DomNode
+pub fn render_style_editor(@core.EditorState, @model.History, String, () -> Unit) -> @dom.DomNode
 
-pub fn render_svg_container(Int, Int, (@mizchi/js/core.Any) -> Unit, (@mizchi/js/core.Any) -> Unit, (@mizchi/js/core.Any) -> Unit, (@mizchi/js/core.Any) -> Unit, Array[@mizchi/js/core.Any]) -> @mizchi/js/core.Any
+pub fn render_svg_container(Int32, Int32, (@js_core.Any) -> Unit, (@js_core.Any) -> Unit, (@js_core.Any) -> Unit, (@js_core.Any) -> Unit, Array[@js_core.Any]) -> @js_core.Any
 
-pub fn render_svg_container_with_viewport(Int, Int, @model.Viewport, (@mizchi/js/core.Any) -> Unit, (@mizchi/js/core.Any) -> Unit, (@mizchi/js/core.Any) -> Unit, (@mizchi/js/core.Any) -> Unit, (@mizchi/js/core.Any) -> Unit, Array[@mizchi/js/core.Any]) -> @mizchi/js/core.Any
+pub fn render_svg_container_with_viewport(Int32, Int32, @model.Viewport, (@js_core.Any) -> Unit, (@js_core.Any) -> Unit, (@js_core.Any) -> Unit, (@js_core.Any) -> Unit, (@js_core.Any) -> Unit, Array[@js_core.Any]) -> @js_core.Any
 
-pub fn render_text_input(@mizchi/moonlight/core.EditorState, (String) -> Unit, () -> Unit) -> @dom.DomNode
+pub fn render_text_input(@core.EditorState, (String) -> Unit, () -> Unit) -> @dom.DomNode
 
 pub fn sample_elements(() -> String) -> Array[@model.Element]
 
 pub fn save_to_indexeddb(String, String, String, String, () -> Unit, () -> Unit) -> Unit
 
-pub fn schedule_focus_with_value_ffi(String, String) -> Int
+pub fn schedule_focus_with_value_ffi(String, String) -> Int32
 
-pub fn schedule_textarea_focus_ffi(String, String) -> Int
+pub fn schedule_textarea_focus_ffi(String, String) -> Int32
 
-pub fn set_multiline_text_ffi(@mizchi/js/core.Any, String, Double, Double) -> Unit
+pub fn set_multiline_text_ffi(@js_core.Any, String, Double, Double) -> Unit
 
-pub fn set_timeout_ffi(Int, () -> Unit) -> Unit
+pub fn set_timeout_ffi(Int32, () -> Unit) -> Unit
 
-pub fn show_popover_at_button(String, @mizchi/js/core.Any) -> Unit
+pub fn show_popover_at_button(String, @js_core.Any) -> Unit
 
-pub fn svg_to_dom_node(@mizchi/js/core.Any) -> @dom.DomNode
+pub fn svg_to_dom_node(@js_core.Any) -> @dom.DomNode
 
-pub fn update_svg_background_ffi(@mizchi/js/core.Any, String) -> Unit
+pub fn update_svg_background_ffi(@js_core.Any, String) -> Unit
 
-pub fn update_svg_css_vars_ffi(@mizchi/js/core.Any, String, String, String) -> Unit
+pub fn update_svg_css_vars_ffi(@js_core.Any, String, String, String) -> Unit
 
-pub fn update_viewbox_ffi(@mizchi/js/core.Any, String) -> Unit
+pub fn update_viewbox_ffi(@js_core.Any, String) -> Unit
 
 // Errors
 
 // Types and methods
 pub struct EmbedOptions {
-  width : Int
-  height : Int
-  doc_width : Int
-  doc_height : Int
+  width : Int32
+  height : Int32
+  doc_width : Int32
+  doc_height : Int32
   zoom : Double
   theme : String
   is_readonly : Bool
   initial_svg : String?
 }
 pub fn EmbedOptions::default() -> Self
-pub fn EmbedOptions::from_js(@mizchi/js/core.Any) -> Self
+pub fn EmbedOptions::from_js(@js_core.Any) -> Self
 
 // Type aliases
 

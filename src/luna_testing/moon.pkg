@@ -2,7 +2,6 @@ import {
   "mizchi/luna",
   "mizchi/luna/core",
   "mizchi/luna/js/resource",
-  "mizchi/signals",
 }
 
 supported_targets = "js"

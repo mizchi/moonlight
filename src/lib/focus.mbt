@@ -2,7 +2,7 @@
 
 ///|
 /// tabindex を設定
-pub extern "js" fn set_tabindex_ffi(el : @js.Any, index : Int) =
+pub extern "js" fn set_tabindex_ffi(el : @js.Any, index : Int32) =
   #| (el, index) => el.setAttribute('tabindex', index.toString())
 
 ///|

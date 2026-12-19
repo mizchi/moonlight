@@ -2,75 +2,77 @@
 package "mizchi/moonlight/lib"
 
 import {
+  "mizchi/js_core",
+  "mizchi/moonlight/core",
   "mizchi/moonlight/model",
   "mizchi/signals",
 }
 
 // Values
-pub fn add_copies(@mizchi/moonlight/core.EditorState, @model.History, () -> String, Array[@model.Element]) -> Unit
+pub fn add_copies(@core.EditorState, @model.History, () -> String, Array[@model.Element]) -> Unit
 
-pub fn add_focusin_listener_ffi(@mizchi/js/core.Any, (@mizchi/js/core.Any) -> Unit) -> Unit
+pub fn add_focusin_listener_ffi(@js_core.Any, (@js_core.Any) -> Unit) -> Unit
 
-pub fn add_focusout_listener_ffi(@mizchi/js/core.Any, (@mizchi/js/core.Any) -> Unit) -> Unit
+pub fn add_focusout_listener_ffi(@js_core.Any, (@js_core.Any) -> Unit) -> Unit
 
-pub fn append_child(@mizchi/js/core.Any, @mizchi/js/core.Any) -> Unit
+pub fn append_child(@js_core.Any, @js_core.Any) -> Unit
 
-pub fn continue_free_draw(@mizchi/moonlight/core.EditorState, Double, Double) -> Unit
+pub fn continue_free_draw(@core.EditorState, Double, Double) -> Unit
 
-pub fn copy_selection(@mizchi/moonlight/core.EditorState) -> Unit
+pub fn copy_selection(@core.EditorState) -> Unit
 
-pub fn create_preview_handle(() -> Unit, () -> Unit, () -> Bool, () -> String, (String) -> Unit) -> @mizchi/js/core.Any
+pub fn create_preview_handle(() -> Unit, () -> Unit, () -> Bool, () -> String, (String) -> Unit) -> @js_core.Any
 
-pub fn create_svg_element_ns(String) -> @mizchi/js/core.Any
+pub fn create_svg_element_ns(String) -> @js_core.Any
 
-pub fn delete_selection(@mizchi/moonlight/core.EditorState, @model.History) -> Unit
+pub fn delete_selection(@core.EditorState, @model.History) -> Unit
 
-pub fn draw_free_draw_preview(@mizchi/js/core.Any, Array[@model.Point]) -> Unit
+pub fn draw_free_draw_preview(@js_core.Any, Array[@model.Point]) -> Unit
 
-pub fn duplicate_selection(@mizchi/moonlight/core.EditorState, @model.History, () -> String) -> Unit
+pub fn duplicate_selection(@core.EditorState, @model.History, () -> String) -> Unit
 
-pub fn finish_free_draw(@mizchi/moonlight/core.EditorState, () -> String, history~ : @model.History) -> Unit
+pub fn finish_free_draw(@core.EditorState, () -> String, history~ : @model.History) -> Unit
 
-pub fn focus_container(@mizchi/moonlight/core.EditorState) -> Unit
+pub fn focus_container(@core.EditorState) -> Unit
 
-pub fn get_preview_points(@mizchi/moonlight/core.EditorState) -> Array[@model.Point]
+pub fn get_preview_points(@core.EditorState) -> Array[@model.Point]
 
-pub fn handle_arrow_key(@mizchi/moonlight/core.EditorState, @model.History, String, Bool) -> Unit
+pub fn handle_arrow_key(@core.EditorState, @model.History, String, Bool) -> Unit
 
-pub fn is_drawing(@mizchi/moonlight/core.EditorState) -> Bool
+pub fn is_drawing(@core.EditorState) -> Bool
 
-pub fn is_focus_within_ffi(@mizchi/js/core.Any, @mizchi/js/core.Any) -> Bool
+pub fn is_focus_within_ffi(@js_core.Any, @js_core.Any) -> Bool
 
 pub fn open_help_page() -> Unit
 
-pub fn paste_clipboard(@mizchi/moonlight/core.EditorState, @model.History, () -> String) -> Unit
+pub fn paste_clipboard(@core.EditorState, @model.History, () -> String) -> Unit
 
-pub fn remove_free_draw_preview(@mizchi/js/core.Any) -> Unit
+pub fn remove_free_draw_preview(@js_core.Any) -> Unit
 
-pub fn set_inner_html(@mizchi/js/core.Any, String) -> Unit
+pub fn set_inner_html(@js_core.Any, String) -> Unit
 
-pub fn set_select_mode(@mizchi/moonlight/core.EditorState) -> Unit
+pub fn set_select_mode(@core.EditorState) -> Unit
 
-pub fn set_selected_id(@mizchi/moonlight/core.EditorState, String?) -> Unit
+pub fn set_selected_id(@core.EditorState, String?) -> Unit
 
-pub fn set_svg_attr(@mizchi/js/core.Any, String, String) -> Unit
+pub fn set_svg_attr(@js_core.Any, String, String) -> Unit
 
-pub fn set_tabindex_ffi(@mizchi/js/core.Any, Int) -> Unit
+pub fn set_tabindex_ffi(@js_core.Any, Int32) -> Unit
 
-pub fn setup_focus_management(FocusState, @mizchi/js/core.Any) -> Unit
+pub fn setup_focus_management(FocusState, @js_core.Any) -> Unit
 
-pub fn setup_keyboard_handler(@mizchi/moonlight/core.EditorState, @model.History, () -> String, copy_svg? : () -> Unit) -> Unit
+pub fn setup_keyboard_handler(@core.EditorState, @model.History, () -> String, copy_svg? : () -> Unit) -> Unit
 
-pub fn start_free_draw(@mizchi/moonlight/core.EditorState, Double, Double) -> Unit
+pub fn start_free_draw(@core.EditorState, Double, Double) -> Unit
 
-pub fn toggle_tool_mode(@mizchi/moonlight/core.EditorState) -> Unit
+pub fn toggle_tool_mode(@core.EditorState) -> Unit
 
 // Errors
 
 // Types and methods
 pub(all) struct EditorOptions {
-  width : Int?
-  height : Int?
+  width : Int32?
+  height : Int32?
   gridsnap : Bool
   theme : String?
   zoom : Double?
@@ -81,11 +83,11 @@ pub(all) struct EditorOptions {
   github_url : String?
 }
 pub fn EditorOptions::default() -> Self
-pub fn EditorOptions::from_js(@mizchi/js/core.Any) -> Self
+pub fn EditorOptions::from_js(@js_core.Any) -> Self
 
 pub(all) struct FocusState {
   has_focus : @signals.Signal[Bool]
-  container : @signals.Signal[@mizchi/js/core.Any?]
+  container : @signals.Signal[@js_core.Any?]
 }
 pub fn FocusState::new() -> Self
 
@@ -97,14 +99,14 @@ pub struct KeyEvent {
 }
 
 pub(all) struct PreviewOptions {
-  width : Int?
-  height : Int?
+  width : Int32?
+  height : Int32?
   click_to_edit : Bool
   modal_fullscreen : Bool
 }
 pub fn PreviewOptions::default() -> Self
 
 // Type aliases
-pub using @mizchi/moonlight/core {type EditorState as SimpleEditorState}
+pub using @core {type EditorState as SimpleEditorState}
 
 // Traits

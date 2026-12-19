@@ -2,11 +2,11 @@
 
 ///|
 /// ツールバーボタン用のユニーク ID カウンター
-let toolbar_btn_id_counter : Ref[Int] = { val: 0, }
+let toolbar_btn_id_counter : Ref[Int32] = { val: 0, }
 
 ///|
 /// SVG アイコンを作成するヘルパー
-pub fn svg_icon(path_d : String, size : Int) -> @element.DomNode {
+pub fn svg_icon(path_d : String, size : Int32) -> @element.DomNode {
   let size_str = size.to_string()
   @element.create_element_ns(
     @element.svg_ns,
@@ -62,7 +62,7 @@ pub fn toolbar_button(
   shortcut : String?,
   tooltip : String,
   on_click : () -> Unit,
-  theme? : @model.Theme = @model.Theme::light(),
+  theme~ : @model.Theme = @model.Theme::light(),
 ) -> @element.DomNode {
   toolbar_btn_id_counter.val = toolbar_btn_id_counter.val + 1
   let popover_id = "tooltip-\{toolbar_btn_id_counter.val}"

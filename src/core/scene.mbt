@@ -21,10 +21,11 @@ pub(all) enum EditorMode {
 
 ///|
 /// ツールモード
+#derive(Debug, Eq)
 pub(all) enum ToolMode {
   Select // 選択モード（デフォルト）
   FreeDraw // フリードローモード
-} derive(Debug, Eq)
+}
 
 ///|
 /// フリードロー状態（描画中の点群）
@@ -90,10 +91,10 @@ extern "js" fn js_null() -> @js.Any =
 ///|
 /// エディタの状態
 pub struct EditorState {
-  width : Int // 初期ビューポート幅
-  height : Int // 初期ビューポート高さ
-  canvas_width : @luna.Signal[Int] // キャンバス幅（動的）
-  canvas_height : @luna.Signal[Int] // キャンバス高さ（動的）
+  width : Int32 // 初期ビューポート幅
+  height : Int32 // 初期ビューポート高さ
+  canvas_width : @luna.Signal[Int32] // キャンバス幅（動的）
+  canvas_height : @luna.Signal[Int32] // キャンバス高さ（動的）
   doc_width : @luna.Signal[Double] // ドキュメント幅
   doc_height : @luna.Signal[Double] // ドキュメント高さ
   elements : @luna.Signal[Array[@model.Element]] // 要素リスト
@@ -105,7 +106,7 @@ pub struct EditorState {
   context_menu : @luna.Signal[@model.ContextMenu?] // コンテキストメニュー
   viewport : @luna.Signal[@model.Viewport] // ビューポート
   grid_enabled : @luna.Signal[Bool] // グリッドスナップ有効
-  grid_size : @luna.Signal[Int] // グリッドサイズ（ピクセル）
+  grid_size : @luna.Signal[Int32] // グリッドサイズ（ピクセル）
   is_panning : @luna.Signal[Bool] // パン中かどうか
   pan_start : @luna.Signal[(Double, Double)?] // パン開始位置（スクリーン座標）
   text_edit : @luna.Signal[@model.TextEditState?] // テキスト編集状態
@@ -152,18 +153,18 @@ pub(all) struct Notice {
   message : String
   is_error : Bool
   /// 出すたびに増える番号。表示側はこれを見て、後から出た知らせを消さずに済む
-  serial : Int
+  serial : Int32
 }
 
 ///|
 /// Notice.serial の払い出し元（知らせが消えても番号は戻さない）
-let notice_serial : Ref[Int] = { val: 0, }
+let notice_serial : Ref[Int32] = { val: 0, }
 
 ///|
 /// ピンチズーム状態
 pub struct PinchState {
-  pointer1_id : Int // 最初のポインター ID
-  pointer2_id : Int // 2番目のポインター ID
+  pointer1_id : Int32 // 最初のポインター ID
+  pointer2_id : Int32 // 2番目のポインター ID
   pointer1_pos : @model.Point // 最初のポインター位置
   pointer2_pos : @model.Point // 2番目のポインター位置
   initial_distance : Double // 初期距離
@@ -173,7 +174,7 @@ pub struct PinchState {
 
 ///|
 /// エディタ状態を作成
-pub fn EditorState::new(width : Int, height : Int) -> EditorState {
+pub fn EditorState::new(width : Int32, height : Int32) -> EditorState {
   // 初期ドキュメントサイズ（キャンバスと同じ）
   let doc_w = 400.0
   let doc_h = 300.0
@@ -244,8 +245,8 @@ pub fn EditorState::new(width : Int, height : Int) -> EditorState {
 ///|
 /// 指定モードでエディタ状態を作成
 pub fn EditorState::new_with_mode(
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   mode : EditorMode,
 ) -> EditorState {
   let state = EditorState::new(width, height)
@@ -827,7 +828,7 @@ pub fn EditorState::add_element_raw(
 pub fn EditorState::insert_element_raw(
   self : EditorState,
   element : @model.Element,
-  index : Int,
+  index : Int32,
 ) -> Unit {
   guard element.is_valid() else { return }
   self.elements.update(fn(els) {
@@ -875,7 +876,10 @@ pub fn EditorState::remove_element_raw(self : EditorState, id : String) -> Unit 
 
 ///|
 /// 要素の現在のインデックスを取得
-pub fn EditorState::get_element_index(self : EditorState, id : String) -> Int? {
+pub fn EditorState::get_element_index(
+  self : EditorState,
+  id : String,
+) -> Int32? {
   let els = self.elements.get()
   for i = 0; i < els.length(); i = i + 1 {
     if els[i].id == id {
@@ -890,7 +894,7 @@ pub fn EditorState::get_element_index(self : EditorState, id : String) -> Int? {
 pub fn EditorState::reorder_element_raw(
   self : EditorState,
   id : String,
-  to_index : Int,
+  to_index : Int32,
 ) -> Unit {
   self.elements.update(fn(els) {
     let mut from_idx = -1
@@ -993,7 +997,7 @@ pub fn EditorState::update_text_raw(
 pub fn EditorState::bring_forward(
   self : EditorState,
   id : String,
-) -> (Int, Int)? {
+) -> (Int32, Int32)? {
   let els = self.elements.get()
   if self.get_element_index(id) is Some(from_idx) {
     let to_idx = from_idx + 1
@@ -1010,7 +1014,7 @@ pub fn EditorState::bring_forward(
 pub fn EditorState::bring_to_front(
   self : EditorState,
   id : String,
-) -> (Int, Int)? {
+) -> (Int32, Int32)? {
   let els = self.elements.get()
   if self.get_element_index(id) is Some(from_idx) {
     let to_idx = els.length() - 1
@@ -1027,7 +1031,7 @@ pub fn EditorState::bring_to_front(
 pub fn EditorState::send_backward(
   self : EditorState,
   id : String,
-) -> (Int, Int)? {
+) -> (Int32, Int32)? {
   if self.get_element_index(id) is Some(from_idx) {
     if from_idx > 0 {
       let to_idx = from_idx - 1
@@ -1043,7 +1047,7 @@ pub fn EditorState::send_backward(
 pub fn EditorState::send_to_back(
   self : EditorState,
   id : String,
-) -> (Int, Int)? {
+) -> (Int32, Int32)? {
   if self.get_element_index(id) is Some(from_idx) {
     if from_idx != 0 {
       self.reorder_element_raw(id, 0)
@@ -1114,8 +1118,8 @@ pub fn EditorState::zoom_at(
 /// ピンチズームを開始
 pub fn EditorState::start_pinch(
   self : EditorState,
-  pointer1_id : Int,
-  pointer2_id : Int,
+  pointer1_id : Int32,
+  pointer2_id : Int32,
   p1 : @model.Point,
   p2 : @model.Point,
 ) -> Unit {
@@ -1145,7 +1149,7 @@ pub fn EditorState::start_pinch(
 /// ピンチズームを更新
 pub fn EditorState::update_pinch(
   self : EditorState,
-  pointer_id : Int,
+  pointer_id : Int32,
   pos : @model.Point,
 ) -> Unit {
   guard self.pinch_state.get() is Some(state) else { return }
@@ -1189,7 +1193,7 @@ pub fn EditorState::update_pinch(
 
 ///|
 /// ピンチズームを終了
-pub fn EditorState::end_pinch(self : EditorState, pointer_id : Int) -> Unit {
+pub fn EditorState::end_pinch(self : EditorState, pointer_id : Int32) -> Unit {
   guard self.pinch_state.get() is Some(state) else { return }
   // いずれかのポインターがリリースされたらピンチ終了
   if pointer_id == state.pointer1_id || pointer_id == state.pointer2_id {
@@ -1217,7 +1221,7 @@ pub fn EditorState::reset_viewport(self : EditorState) -> Unit {
 /// 切るほど狭いときは、覆われるのを承知でキャンバス全体を使う。
 pub fn EditorState::fit_to_canvas(
   self : EditorState,
-  right_inset? : Double = 0.0,
+  right_inset~ : Double = 0.0,
 ) -> Unit {
   let doc_w = self.doc_width.get()
   let doc_h = self.doc_height.get()
@@ -1567,7 +1571,7 @@ pub fn execute_command(
 pub fn EditorState::notify(
   self : EditorState,
   message : String,
-  is_error? : Bool = false,
+  is_error~ : Bool = false,
 ) -> Unit {
   notice_serial.val = notice_serial.val + 1
   self.notice.set(Some({ message, is_error, serial: notice_serial.val, }))
@@ -1977,7 +1981,7 @@ pub fn EditorState::start_placement(
   anchor : @model.Anchor,
   anchor_point : @model.Point,
   is_line : Bool,
-  is_arrow? : Bool = false,
+  is_arrow~ : Bool = false,
 ) -> Unit {
   self.placement_state.set(
     Some({

@@ -5,7 +5,7 @@
 
 ///|
 fn demo() -> Array[@model.Element] {
-  let counter : Ref[Int] = { val: 0, }
+  let counter : Ref[Int32] = { val: 0, }
   sample_elements(fn() {
     counter.val = counter.val + 1
     "el-\{counter.val}"
@@ -14,8 +14,8 @@ fn demo() -> Array[@model.Element] {
 
 ///|
 /// "#rrggbb" の 1 チャンネル（0..255）
-fn demo_channel(hex : String, at : Int) -> Int {
-  let digit = fn(c : Char) -> Int {
+fn demo_channel(hex : String, at : Int32) -> Int32 {
+  let digit = fn(c : Char) -> Int32 {
     let code = c.to_int()
     if code >= '0'.to_int() && code <= '9'.to_int() {
       code - '0'.to_int()
@@ -37,7 +37,7 @@ fn demo_luminance(hex : String) -> Double {
   guard hex.length() == 7 && hex.has_prefix("#") else {
     abort("expected #rrggbb, got \{hex}")
   }
-  let linear = fn(c : Int) -> Double {
+  let linear = fn(c : Int32) -> Double {
     let v = c.to_double() / 255.0
     if v <= 0.03928 {
       v / 12.92

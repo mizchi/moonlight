@@ -1,0 +1,13 @@
+allowBuilds:
+  esbuild: true
+  puppeteer: false
+  workerd: true
+
+# vlmkit's optional CSS checker uses the same veriss API as the Playwright audit.
+overrides:
+  "@mizchi/vlmkit@0.30.0>veriss:peer": "^0.1.2 || 0.2.0"
+
+# moon 0.1.20261207 reports artifacts and watch completion on stdout,
+# and sends its successful build summary to stderr.
+patchedDependencies:
+  vite-plugin-moonbit@0.5.2: patches/vite-plugin-moonbit@0.5.2.patch

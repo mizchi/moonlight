@@ -33,10 +33,11 @@ pub let min_line_length : Double = 5.0
 
 ///|
 /// グリッドスナップ設定
+#derive(Debug, Eq)
 pub(all) struct Grid {
   enabled : Bool
   size : Double
-} derive(Debug, Eq)
+}
 
 ///|
 /// スナップ無効のグリッド
@@ -72,10 +73,11 @@ pub fn Grid::snap_point(self : Grid, p : @model.Point) -> @model.Point {
 
 ///|
 /// 線のどちらの端点か
+#derive(Debug, Eq)
 pub(all) enum Endpoint {
   Start
   End
-} derive(Debug, Eq)
+}
 
 ///|
 /// 端点に対応するリサイズハンドル
@@ -98,20 +100,22 @@ pub fn endpoint_of_handle(handle : @model.HandlePosition) -> Endpoint? {
 
 ///|
 /// ジョイント: 「線 line_id の endpoint 側が、要素 target_id の anchor に結合している」
+#derive(Debug, Eq)
 pub(all) struct Joint {
   line_id : String
   endpoint : Endpoint
   target_id : String
   anchor : @model.Anchor
-} derive(Debug, Eq)
+}
 
 ///|
 /// 線の端点がスナップ中の接続先（ドラッグ中のプレビュー）
+#derive(Debug, Eq)
 pub(all) struct PendingJoint {
   target_id : String
   anchor : @model.Anchor
   point : @model.Point
-} derive(Debug, Eq)
+}
 
 // =============================================================================
 // シーン
@@ -119,11 +123,12 @@ pub(all) struct PendingJoint {
 
 ///|
 /// シーン: 操作が読み書きする状態すべて。Signal を含まない純粋な値。
+#derive(Debug, Eq)
 pub(all) struct Scene {
   elements : Array[@model.Element]
   selection : Array[String]
   grid : Grid
-} derive(Debug, Eq)
+}
 
 ///|
 /// 空のシーン
@@ -167,6 +172,7 @@ pub fn Scene::hit(self : Scene, p : @model.Point) -> @model.Element? {
 
 ///|
 /// ポインタが掴んだもの。DOM ではなく意味で表す。
+#derive(Debug, Eq)
 pub(all) enum Target {
   /// 何もない場所
   Canvas
@@ -174,10 +180,11 @@ pub(all) enum Target {
   Body(String)
   /// リサイズハンドル（線の端点ハンドルを含む）
   Handle(String, @model.HandlePosition)
-} derive(Debug, Eq)
+}
 
 ///|
 /// 入力イベント
+#derive(Debug, Eq)
 pub(all) enum Input {
   /// ポインタを押した
   Press(Target, @model.Point)
@@ -187,19 +194,21 @@ pub(all) enum Input {
   Release
   /// 操作を取り消した（Escape）
   Cancel
-} derive(Debug, Eq)
+}
 
 ///|
 /// 単一要素のドラッグ移動
+#derive(Debug, Eq)
 pub(all) struct MoveGesture {
   element_id : String
   /// 掴んだ点と要素基準点の差分
   offset_x : Double
   offset_y : Double
-} derive(Debug, Eq)
+}
 
 ///|
 /// リサイズ / 線の端点ドラッグ
+#derive(Debug, Eq)
 pub(all) struct ResizeGesture {
   element_id : String
   handle : @model.HandlePosition
@@ -207,16 +216,17 @@ pub(all) struct ResizeGesture {
   start_y : Double
   start_shape : @model.ShapeType
   mouse_start : @model.Point
-} derive(Debug, Eq)
+}
 
 ///|
 /// 進行中のジェスチャ
+#derive(Debug, Eq)
 pub(all) enum Gesture {
   Idle
   Moving(MoveGesture)
   Resizing(ResizeGesture)
   BoxSelecting(@model.BoxSelectState)
-} derive(Debug, Eq)
+}
 
 ///|
 /// ジェスチャ名（テスト・デバッグ用）
@@ -236,6 +246,7 @@ pub fn Gesture::name(self : Gesture) -> String {
 ///|
 /// 操作セッション: シーン + 進行中のジェスチャ。
 /// `step` は純粋関数なので、入力列を与えれば結果は常に同じになる。
+#derive(Debug, Eq)
 pub(all) struct Session {
   scene : Scene
   gesture : Gesture
@@ -243,7 +254,7 @@ pub(all) struct Session {
   pending : PendingJoint?
   /// ジェスチャ開始時の要素スナップショット（Cancel で巻き戻す）
   snapshot : Array[@model.Element]?
-} derive(Debug, Eq)
+}
 
 ///|
 /// シーンから操作セッションを開始する

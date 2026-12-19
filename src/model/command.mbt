@@ -3,19 +3,20 @@
 
 ///|
 /// 操作コマンド（各操作の実行と取り消しを表現）
+#derive(Debug, Eq)
 pub(all) enum Command {
   /// 要素を追加
   AddElement(Element)
   /// 要素を削除 (element, 削除時の位置)
   /// SVG では文書順がそのまま描画順なので、位置を覚えておかないと Undo で
   /// 戻したときに重なり順が変わってしまう。
-  RemoveElement(Element, Int)
+  RemoveElement(Element, Int32)
   /// 要素を移動 (id, from_x, from_y, to_x, to_y)
   MoveElement(String, Double, Double, Double, Double)
   /// 要素をリサイズ (id, old_shape, new_shape)
   ResizeElement(String, ShapeType, ShapeType)
   /// 要素の順序を変更 (id, from_index, to_index)
-  ReorderElement(String, Int, Int)
+  ReorderElement(String, Int32, Int32)
   /// スタイルを更新 (id, old_style, new_style)
   UpdateStyle(String, Style, Style)
   /// 要素のIDを変更 (old_id, new_id)
@@ -32,7 +33,7 @@ pub(all) enum Command {
   /// 積むと、再生したときに連れて動く処理が二重にかかったり、接続の張り替えが
   /// 戻らなかったりする。前後の状態そのものを積めば Undo / Redo は必ず元に戻る。
   ReplaceElements(Array[Element], Array[Element])
-} derive(Debug, Eq)
+}
 
 ///|
 /// 履歴管理

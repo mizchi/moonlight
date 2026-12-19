@@ -23,39 +23,42 @@ Try the editor directly in your browser. No installation required.
 
 ### Prerequisites
 
-- [MoonBit](https://www.moonbitlang.com/) toolchain
-- Node.js 18+
-- pnpm
+- [MoonBit](https://www.moonbitlang.com/) toolchain (tested with `moonc 1.0.0-rc2`)
+- Node.js 24+
+- pnpm 12 (see `packageManager` in `package.json`)
 
 ### Installation
 
 ```bash
-git clone <repository-url>
+git clone https://github.com/mizchi/moonlight.git
 cd moonlight
-pnpm install
+moon update
+pnpm install --frozen-lockfile
 ```
 
 ### Development
 
 ```bash
-# Start development server
+# Compile MoonBit and start Vite with file watching
 pnpm dev
 
 # Type checking
 moon check
+pnpm typecheck
 
 # Format code
 moon fmt
 
-# Build for production
+# Build the site, or include the standalone Web Component bundles
 pnpm build
+pnpm build:all
 ```
 
 ### Access the Editor
 
 - **Full Editor**: http://localhost:5173/
-- **Embed Mode**: http://localhost:5173/embed.html
-- **Web Component**: http://localhost:5173/webcomponent.html
+- **Embed Mode**: http://localhost:5173/examples/embed.html
+- **Web Component**: http://localhost:5173/examples/webcomponent.html
 
 ## User Guide
 
@@ -381,14 +384,30 @@ them rather than keeping its own copy. See
 
 ## Testing
 
+Install Chromium once with `pnpm exec playwright install chromium`. The commands
+below use [just](https://just.systems/) for the project tasks.
+
 ```bash
 just test-unit        # MoonBit unit tests, including the interaction model
+pnpm test:headless    # JS API, SVG round trips and PNG rendering
 just test             # Playwright end-to-end suite
+just veriss           # Inspect the editor and five demos at 320, 375, 768 and 1280px
 just visual-model     # Semantic prediction vs. a real mouse gesture
 just vlm-integrity    # vlmkit reference-free gate over 3 viewports (needs `just dev`)
 just vlm-snapshot     # vlmkit visual snapshots (needs `just dev`)
 just vrt              # Screenshot regression against stored baselines
 ```
+
+Set `VLMKIT_REVIEWER=off` to run the browser suite locally without sending
+screenshots to a reviewer. Screenshot tests use separate macOS baselines
+under `e2e/snapshots/baselines/darwin/` to account for font rendering.
+
+`just veriss` runs a separate local layout audit. It fails on veriss
+`E_LAYOUT_*` diagnostics, horizontal overflow in Chromium, or an obstructed
+Canvas button. The report keeps CSS diagnostics and `unknown` results for
+review. Passing the browser checks does not establish that veriss verified
+the whole page. Run `pnpm exec playwright show-report tmp/veriss` to see
+screenshots of failures and the JSON reports for each page and component.
 
 Visual-model tests state a scenario once and check it three ways: what the
 semantic model predicts, what the editor actually does under a real pointer

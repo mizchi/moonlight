@@ -7,16 +7,18 @@
 
 ///|
 /// グラフのエッジ（接続）
+#derive(Debug, Eq)
 pub(all) struct Edge {
   from_id : String // 接続元要素 ID
   to_id : String // 接続先要素 ID
   line_id : String // この接続を表す Line 要素の ID
   from_anchor : Anchor // 接続元のアンカー
   to_anchor : Anchor // 接続先のアンカー
-} derive(Debug, Eq)
+}
 
 ///|
 /// 接続グラフ（隣接リスト形式）
+#derive(Debug)
 pub(all) struct ConnectionGraph {
   // element_id -> 接続しているエッジのリスト
   adjacency : Map[String, Array[Edge]]
@@ -24,7 +26,7 @@ pub(all) struct ConnectionGraph {
   edges : Array[Edge]
   // Line 要素 ID -> その Line が表すエッジ
   line_to_edge : Map[String, Edge]
-} derive(Debug)
+}
 
 ///|
 /// 空のグラフを作成
@@ -196,11 +198,12 @@ pub fn ConnectionGraph::get_all_components(
 
 ///|
 /// パス（経路）情報
+#derive(Debug, Eq)
 pub(all) struct Path {
   nodes : Array[String] // 経路上のノード ID（開始から終了まで）
   edges : Array[Edge] // 経路上のエッジ
   total_distance : Double // 合計距離
-} derive(Debug, Eq)
+}
 
 ///|
 /// 2点間の最短パスを探索（BFS）
@@ -325,13 +328,13 @@ pub fn ConnectionGraph::connection_distance(
   self : ConnectionGraph,
   from_id : String,
   to_id : String,
-) -> Int {
+) -> Int32 {
   if from_id == to_id {
     return 0
   }
 
   // BFS でホップ数をカウント
-  let distance : Map[String, Int] = Map([])
+  let distance : Map[String, Int32] = Map([])
   distance[from_id] = 0
   let queue : Array[String] = [from_id]
   while queue.length() > 0 {
@@ -355,8 +358,8 @@ pub fn ConnectionGraph::connection_distance(
 pub fn ConnectionGraph::distance_map_from(
   self : ConnectionGraph,
   start_id : String,
-) -> Map[String, Int] {
-  let distances : Map[String, Int] = Map([])
+) -> Map[String, Int32] {
+  let distances : Map[String, Int32] = Map([])
   distances[start_id] = 0
   let queue : Array[String] = [start_id]
   while queue.length() > 0 {
@@ -378,20 +381,22 @@ pub fn ConnectionGraph::distance_map_from(
 
 ///|
 /// 移動対象の情報
+#derive(Debug, Eq)
 pub(all) struct MoveTarget {
   id : String
   new_x : Double
   new_y : Double
-} derive(Debug, Eq)
+}
 
 ///|
 /// 再計算結果
+#derive(Debug, Eq)
 pub(all) struct RecalculationResult {
   // 更新が必要な要素の新座標
   element_updates : Array[MoveTarget]
   // 更新が必要な Line の新座標
   line_updates : Array[LineCoords]
-} derive(Debug, Eq)
+}
 
 ///|
 /// 部分移動時の全体再計算
@@ -542,14 +547,15 @@ pub fn ConnectionGraph::is_isolated(
 
 ///|
 /// グラフの統計情報
+#derive(Debug, Eq)
 pub(all) struct GraphStats {
-  node_count : Int // ノード数
-  edge_count : Int // エッジ数（Line の数）
-  component_count : Int // 連結成分数
-  hub_count : Int // ハブノード数
-  leaf_count : Int // リーフノード数
-  isolated_count : Int // 孤立ノード数
-} derive(Debug, Eq)
+  node_count : Int32 // ノード数
+  edge_count : Int32 // エッジ数（Line の数）
+  component_count : Int32 // 連結成分数
+  hub_count : Int32 // ハブノード数
+  leaf_count : Int32 // リーフノード数
+  isolated_count : Int32 // 孤立ノード数
+}
 
 ///|
 /// グラフの統計を取得
@@ -623,7 +629,7 @@ pub fn ConnectionGraph::find_all_paths(
   from_id : String,
   to_id : String,
   elements : Array[Element],
-  max_paths : Int,
+  max_paths : Int32,
 ) -> Array[Path] {
   let paths : Array[Path] = []
   if from_id == to_id {
@@ -641,7 +647,7 @@ pub fn ConnectionGraph::find_all_paths(
     graph : ConnectionGraph,
     elements : Array[Element],
     paths : Array[Path],
-    max_paths : Int,
+    max_paths : Int32,
   ) -> Unit {
     if paths.length() >= max_paths {
       return

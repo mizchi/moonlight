@@ -15,7 +15,7 @@ pub let anchor_snap_threshold : Double
 
 pub fn arrow(String, Double, Double, Double, Double) -> @model.Element
 
-pub fn build_topology(Int, Int, Int, width? : Double, height? : Double) -> Scene
+pub fn build_topology(Int32, Int32, Int32, width? : Double, height? : Double) -> Scene
 
 pub fn check_joints(Scene, Scene, released? : Array[(String, Endpoint)], tolerance? : Double) -> Array[JointProblem]
 
@@ -27,7 +27,7 @@ pub fn describe_element(@model.Element) -> String
 
 pub fn ellipse(String, Double, Double, Double, Double) -> @model.Element
 
-pub fn endpoint_choice_count(Int, Int) -> Int
+pub fn endpoint_choice_count(Int32, Int32) -> Int32
 
 pub fn endpoint_name(Endpoint) -> String
 
@@ -57,82 +57,93 @@ pub fn resize(Scene, ResizeGesture, @model.Point) -> ResizeOutcome?
 
 pub fn text(String, Double, Double, String) -> @model.Element
 
-pub fn topology_count(Int, Int) -> Int
+pub fn topology_count(Int32, Int32) -> Int32
 
 // Errors
 
 // Types and methods
+#derive(Eq, @debug.Debug)
 pub(all) enum Endpoint {
   Start
   End
-} derive(Eq, @debug.Debug)
+}
 pub fn Endpoint::handle(Self) -> @model.HandlePosition
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Gesture {
   Idle
   Moving(MoveGesture)
   Resizing(ResizeGesture)
   BoxSelecting(@model.BoxSelectState)
-} derive(Eq, @debug.Debug)
+}
 pub fn Gesture::name(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Grid {
   enabled : Bool
   size : Double
-} derive(Eq, @debug.Debug)
+}
 pub fn Grid::of(Double) -> Self
 pub fn Grid::off() -> Self
 pub fn Grid::snap(Self, Double) -> Double
 pub fn Grid::snap_point(Self, @model.Point) -> @model.Point
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Input {
   Press(Target, @model.Point)
   MoveTo(@model.Point)
   Release
   Cancel
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Joint {
   line_id : String
   endpoint : Endpoint
   target_id : String
   anchor : @model.Anchor
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum JointFault {
   Detached
   MissingTarget
   NotALine
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) enum JointProblem {
   Broken(JointViolation)
   Lost(String)
   Gained(String)
-} derive(Eq, @debug.Debug)
+}
 pub fn JointProblem::describe(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub(all) struct JointViolation {
   joint : Joint
   fault : JointFault
   expected : @model.Point
   actual : @model.Point
   distance : Double
-} derive(Eq, @debug.Debug)
+}
 pub fn JointViolation::describe(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub(all) struct MoveGesture {
   element_id : String
   offset_x : Double
   offset_y : Double
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct PendingJoint {
   target_id : String
   anchor : @model.Anchor
   point : @model.Point
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ResizeGesture {
   element_id : String
   handle : @model.HandlePosition
@@ -140,31 +151,35 @@ pub(all) struct ResizeGesture {
   start_y : Double
   start_shape : @model.ShapeType
   mouse_start : @model.Point
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ResizeOutcome {
   element : @model.Element
   child_center : @model.Point?
   joint : PendingJoint?
-} derive(Eq, @debug.Debug)
+}
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Scenario {
   scene : Scene
   inputs : Array[Input]
-} derive(Eq, @debug.Debug)
+}
 pub fn Scenario::run(Self) -> Scene
 
+#derive(Eq, @debug.Debug)
 pub(all) struct ScenarioError {
-  line : Int
+  line : Int32
   message : String
-} derive(Eq, @debug.Debug)
+}
 pub fn ScenarioError::describe(Self) -> String
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Scene {
   elements : Array[@model.Element]
   selection : Array[String]
   grid : Grid
-} derive(Eq, @debug.Debug)
+}
 pub fn Scene::add(Self, @model.Element) -> Self
 pub fn Scene::connect(Self, String, Endpoint, String, @model.Anchor) -> Self
 pub fn Scene::describe(Self) -> String
@@ -187,31 +202,34 @@ pub fn Scene::visual_claims(Self) -> Array[String]
 pub fn Scene::with_grid(Self, Grid) -> Self
 pub fn Scene::with_selection(Self, Array[String]) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) struct Session {
   scene : Scene
   gesture : Gesture
   pending : PendingJoint?
   snapshot : Array[@model.Element]?
-} derive(Eq, @debug.Debug)
+}
 pub fn Session::is_active(Self) -> Bool
 pub fn Session::run(Self, Array[Input]) -> Self
 pub fn Session::start(Scene) -> Self
 pub fn Session::step(Self, Input) -> Self
 
+#derive(Eq, @debug.Debug)
 pub(all) enum ShapeKind {
   RectKind
   CircleKind
   EllipseKind
-} derive(Eq, @debug.Debug)
+}
 pub fn ShapeKind::make(Self, String, Double, Double, Double, Double) -> @model.Element
 pub fn ShapeKind::name(Self) -> String
 pub fn ShapeKind::perimeter_anchors(Self) -> Array[@model.Anchor]
 
+#derive(Eq, @debug.Debug)
 pub(all) enum Target {
   Canvas
   Body(String)
   Handle(String, @model.HandlePosition)
-} derive(Eq, @debug.Debug)
+}
 
 // Type aliases
 

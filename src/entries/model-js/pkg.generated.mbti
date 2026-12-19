@@ -2,13 +2,13 @@
 package "mizchi/moonlight/entries/model-js"
 
 // Values
-pub fn applyToSvg(String, String, Int, Int) -> String
+pub fn applyToSvg(String, String, Int32, Int32) -> String
 
-pub fn describeSvg(String, Int, Int) -> String
+pub fn describeSvg(String, Int32, Int32) -> String
 
-pub fn runScenario(String, Int, Int) -> String
+pub fn runScenario(String, Int32, Int32) -> String
 
-pub fn sceneToSvg(String, Int, Int) -> String
+pub fn sceneToSvg(String, Int32, Int32) -> String
 
 // Errors
 

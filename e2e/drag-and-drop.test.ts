@@ -69,10 +69,8 @@ test.describe('Shape Drag (Move)', () => {
   });
 
   test('should drag circle to new position', async ({ page }) => {
-    const circle = page.locator('svg circle[data-id][cursor="move"]');
-    test.skip(await circle.count() === 0, 'No circle available');
-
-    const el = circle.first();
+    await page.getByRole('button', { name: 'Circle' }).click();
+    const el = page.locator('svg circle[data-id][cursor="move"]').last();
     const cx0 = await attr(el, 'cx');
     const c = await centerOf(el);
 
@@ -81,10 +79,8 @@ test.describe('Shape Drag (Move)', () => {
   });
 
   test('should drag ellipse to new position', async ({ page }) => {
-    const ellipse = page.locator('svg ellipse[data-id][cursor="move"]');
-    test.skip(await ellipse.count() === 0, 'No ellipse available');
-
-    const el = ellipse.first();
+    await page.getByRole('button', { name: 'Ellipse' }).click();
+    const el = page.locator('svg ellipse[data-id][cursor="move"]').last();
     const cx0 = await attr(el, 'cx');
     const c = await centerOf(el);
 

@@ -1,3 +1,27 @@
+///|
+using @bezier_fit {
+  type BezierSegment,
+  type Options,
+  type Point,
+  approximate,
+  bezier_point,
+  delete_anchor,
+  disconnect_at_anchor,
+  fit_bezier,
+  insert_anchor,
+  is_closed_path,
+  merge_paths,
+  rdp_simplify,
+  refit,
+  refit_range,
+  resample,
+  segments_to_points,
+  split_path,
+  split_segment,
+  to_svg_path,
+  to_svg_path_closed,
+}
+
 // Bezier Fit モジュールのテスト
 
 // ============================================================

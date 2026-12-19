@@ -64,8 +64,8 @@ pub fn element_to_moonlight_svg_with_parent(
 /// 全要素を Moonlight SVG 形式で出力
 pub fn elements_to_moonlight_svg(
   elements : Array[@model.Element],
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   bg_color : String,
 ) -> String {
   let sb = StringBuilder()
@@ -97,8 +97,8 @@ pub fn elements_to_moonlight_svg(
 /// デフォルト背景色（白）で Moonlight SVG を出力
 pub fn elements_to_moonlight_svg_default(
   elements : Array[@model.Element],
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> String {
   elements_to_moonlight_svg(elements, width, height, "#ffffff")
 }

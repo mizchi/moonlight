@@ -34,7 +34,7 @@ pub fn import_svg(
 ///|
 /// シンプルな ID 生成器を作成
 pub fn create_id_generator() -> () -> String {
-  let counter : Ref[Int] = { val: 0, }
+  let counter : Ref[Int32] = { val: 0, }
   fn() {
     counter.val = counter.val + 1
     "el-\{counter.val}"
@@ -333,8 +333,8 @@ pub fn remove_by_id(
 /// 要素配列を標準 SVG 文字列に変換
 pub fn to_svg(
   elements : Array[@model.Element],
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
 ) -> String {
   @render.elements_to_svg(elements, width, height)
 }
@@ -343,8 +343,8 @@ pub fn to_svg(
 /// 要素配列を SVG 文字列に変換（オプション付き）
 pub fn to_svg_with_options(
   elements : Array[@model.Element],
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   bg_color : String,
 ) -> String {
   @render.elements_to_svg_with_options(elements, width, height, bg_color)
@@ -354,8 +354,8 @@ pub fn to_svg_with_options(
 /// 要素配列を Moonlight SVG 文字列に変換（再編集可能）
 pub fn to_moonlight_svg(
   elements : Array[@model.Element],
-  width : Int,
-  height : Int,
+  width : Int32,
+  height : Int32,
   bg_color : String,
 ) -> String {
   @render.elements_to_moonlight_svg(elements, width, height, bg_color)

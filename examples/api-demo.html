@@ -16,8 +16,11 @@
       max-width: 1200px;
       margin: 0 auto;
       display: grid;
-      grid-template-columns: 1fr 300px;
+      grid-template-columns: minmax(0, 1fr) 300px;
       gap: 20px;
+    }
+    @media (max-width: 680px) {
+      .container { grid-template-columns: minmax(0, 1fr); }
     }
     .editor-section {
       background: white;
@@ -72,6 +75,7 @@
       border: 1px solid #ddd;
       border-radius: 4px;
       padding: 8px;
+      margin-bottom: 16px;
       max-height: 150px;
       overflow-y: auto;
       font-size: 12px;
@@ -87,6 +91,7 @@
     #element-list .element-item.selected { background: #4CAF50; color: white; }
     .status-bar {
       display: flex;
+      flex-wrap: wrap;
       gap: 16px;
       font-size: 12px;
       color: #666;

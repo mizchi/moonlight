@@ -23,21 +23,19 @@ jobs:
           node-version: '24'
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
+        uses: pnpm/action-setup@v6
 
       - name: Update MoonBit registry
         run: moon update
 
-      - name: Install MoonBit dependencies
-        run: moon install
-
       - name: Install Node.js dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: Check
-        run: moon check
+        run: moon check --deny-warn
+
+      - name: Check TypeScript
+        run: pnpm typecheck
 
       - name: Format check
         run: moon fmt --check
@@ -62,18 +60,13 @@ jobs:
           node-version: '24'
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
+        uses: pnpm/action-setup@v6
 
       - name: Update MoonBit registry
         run: moon update
 
-      - name: Install MoonBit dependencies
-        run: moon install
-
       - name: Install Node.js dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: Build
         run: pnpm build:all
@@ -95,21 +88,16 @@ jobs:
           node-version: '24'
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
+        uses: pnpm/action-setup@v6
 
       - name: Update MoonBit registry
         run: moon update
 
-      - name: Install MoonBit dependencies
-        run: moon install
-
       - name: Install Node.js dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: Build
         run: pnpm build:all
@@ -118,7 +106,7 @@ jobs:
         run: pnpm test:headless
 
       - name: Run E2E tests
-        run: npx playwright test --grep-invert 'Smoke Test|Visual Regression'
+        run: pnpm exec playwright test --grep-invert 'Smoke Test|Visual Regression'
 
       - name: Upload test results
         uses: actions/upload-artifact@v4
@@ -145,30 +133,25 @@ jobs:
           node-version: '24'
 
       - name: Setup pnpm
-        uses: pnpm/action-setup@v4
-        with:
-          version: 10
+        uses: pnpm/action-setup@v6
 
       - name: Update MoonBit registry
         run: moon update
 
-      - name: Install MoonBit dependencies
-        run: moon install
-
       - name: Install Node.js dependencies
-        run: pnpm install
+        run: pnpm install --frozen-lockfile
 
       - name: Install Playwright browsers
-        run: npx playwright install --with-deps chromium
+        run: pnpm exec playwright install --with-deps chromium
 
       - name: Build
         run: pnpm build:all
 
       - name: Run smoke tests
-        run: npx playwright test e2e/smoke.test.ts --reporter=list
+        run: pnpm exec playwright test e2e/smoke.test.ts --reporter=list
 
       - name: Run visual regression tests
-        run: npx playwright test e2e/visual-regression.test.ts --reporter=list
+        run: pnpm exec playwright test e2e/visual-regression.test.ts --reporter=list
 
       - name: Upload VRT artifacts
         uses: actions/upload-artifact@v4
